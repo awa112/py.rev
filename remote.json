@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "updated": "2026-12-09",
+  "latest": {
+    "versionCode": 100,
+    "versionName": "1.0",
+    "url": "https://ghfast.top/https://github.com/awa112/py.rev/releases/download/v1.0/Py.Rev.apk",
+    "urlAlt": "https://github.com/awa112/py.rev/releases/download/v1.0/Py.Rev.apk",
+    "size": 6818385,
+    "sha256": "a6b78680469cd4007e83a43af5c6d97f4e058d146cab263ee86fdec83fc5659c",
+    "force": false,
+    "notes": [
+      "1.0 正式版：公告与更新提示，打开 App 能看到最新版本和通知",
+      "我的页新增「检查更新」，设置里可以关掉，关掉后完全不联网",
+      "三端下载页上线：awa112.github.io/py.rev"
+    ]
+  },
+  "notices": [
+    {
+      "id": "n20261209",
+      "date": "2026-12-09",
+      "level": "info",
+      "title": "Py.Rev 1.0 上线",
+      "body": "下载页做好了，安卓 / Windows / 网页三端都能装。以后发新版，App 里会直接提示。",
+      "until": "2027-06-30"
+    }
+  ]
+}

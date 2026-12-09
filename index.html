@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -321,6 +321,8 @@ footer a:hover{color:var(--green)}
   *{animation:none !important;transition:none !important}
   .rv{opacity:1;transform:none}
 }
+.hero-src{font-size:13px;color:var(--muted);margin:16px 0 0}
+.hero-src a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -333,6 +335,7 @@ footer a:hover{color:var(--green)}
       <a href="#features" class="hide-sm">功能</a>
       <a href="#screens" class="hide-sm">界面</a>
       <a href="#faq" class="hide-sm">问题</a>
+      <a href="https://github.com/awa112/py.rev" target="_blank" rel="noopener" class="hide-sm">开源</a>
       <a class="cta" href="./web/" target="_blank" rel="noopener">网页版</a>
     </nav>
   </div>
@@ -357,6 +360,9 @@ footer a:hover{color:var(--green)}
         网页版直接刷
       </a>
     </div>
+    <p class="hero-src">源码开源在
+      <a href="https://github.com/awa112/py.rev" target="_blank" rel="noopener">GitHub · awa112/py.rev</a>
+    </p>
   </div>
 
   <div class="dock">
@@ -397,7 +403,7 @@ footer a:hover{color:var(--green)}
     </div>
 
     <div class="dockline">
-      <span><b>v5.13</b></span><i class="dot"></i><span>2026-12-09</span><i class="dot"></i>
+      <span><b>v1.0</b></span><i class="dot"></i><span>2026-12-09</span><i class="dot"></i>
       <span class="urlmini">https://awa112.github.io/py.rev/ <button id="copy-top" type="button">复制</button></span>
     </div>
   </div>
@@ -558,11 +564,12 @@ footer a:hover{color:var(--green)}
 
 <footer>
   <div class="wrap">
-    <div>Py.Rev <span id="ver-foot">5.13</span> · 838 题 · 270 道变式 · 19 章教程 · 717 条套路</div>
+    <div>Py.Rev <span id="ver-foot">1.0</span> · 838 题 · 270 道变式 · 19 章教程 · 717 条套路</div>
     <div>题库参照各校期末常见题型改编，不是逐字真题。学习辅助工具，不保证提分。</div>
     <div>
       <a href="https://awa112.github.io/py.rev/">下载页</a> ·
       <a href="https://awa112.github.io/py.rev/web/">网页版</a> ·
+      <a href="https://github.com/awa112/py.rev" target="_blank" rel="noopener">开源仓库</a> ·
       <a href="https://github.com/awa112/py.rev/releases" target="_blank" rel="noopener">全部版本</a> ·
       <a href="https://docs.qq.com/form/page/DSktSeUNsYmhJZEF3" target="_blank" rel="noopener">问题反馈</a>
     </div>
@@ -583,12 +590,12 @@ footer a:hover{color:var(--green)}
 /* ================= 三端地址：换版本只改这里 ================= */
 const SITE = "https://awa112.github.io/py.rev/";
 const CONFIG = {
-  version: "5.13",
+  version: "1.0",
   released: "2026-12-09",
-  apk:      "https://ghfast.top/https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev.apk",
-  apkAlt:   "https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev.apk",
-  winZip:   "https://ghfast.top/https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev-Windows.zip",
-  winAlt:   "https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev-Windows.zip",
+  apk:      "https://ghfast.top/https://github.com/awa112/py.rev/releases/download/v1.0/Py.Rev.apk",
+  apkAlt:   "https://github.com/awa112/py.rev/releases/download/v1.0/Py.Rev.apk",
+  winZip:   "https://ghfast.top/https://github.com/awa112/py.rev/releases/download/v1.0/Py.Rev-Windows.zip",
+  winAlt:   "https://github.com/awa112/py.rev/releases/download/v1.0/Py.Rev-Windows.zip",
   web:      SITE + "web/",
   releases: "https://github.com/awa112/py.rev/releases"
 };
