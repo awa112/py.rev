@@ -1,210 +1,271 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4EDDD">
-<title>Py.Rev · Python 期末复习</title>
-<meta name="description" content="Py.Rev：9 个专题、838 道题、完全离线的 Python 期末复习工具，安卓 / Windows / 网页三端可用。">
+<meta name="theme-color" content="#F6EFDF">
+<title>Py.Rev · Python 期末复习 下载</title>
+<meta name="description" content="Py.Rev：838 道题、完全离线的 Python 期末复习工具。安卓 APK、Windows、iPhone / 网页版，点图标直接下载。">
 <link rel="icon" href="./web/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="./web/icon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Py.Rev · Python 期末复习">
-<meta property="og:description" content="9 个专题 · 838 道题 · 完全离线，安卓 / 网页直接用。">
-<meta property="og:image" content="./web/icon-512.png">
+<meta property="og:title" content="Py.Rev · Python 期末复习 下载">
+<meta property="og:description" content="838 道题 · 完全离线 · 安卓 / Windows / iPhone 三端">
+<meta property="og:image" content="https://awa112.github.io/py.rev/web/icon-512.png">
 <meta property="og:url" content="https://awa112.github.io/py.rev/">
 <style>
 :root{
-  --bg:#F4EDDD; --surface:#FDF9F0; --ink:#2E2A24; --muted:#857A67; --line:#E3D9C6;
-  --accent:#4F7A3A; --btn:#3F6330; --accent-dark:#3E5F2E; --accent-light:#E4EBD8;
-  --blue:#3E6B7A; --blue-light:#E1EAED; --orange:#B07A2A; --orange-light:#F3E8D2;
-  --green:#4A7A4E; --green-light:#E1EBDC; --red:#A64B42; --red-light:#F2DEDA;
-  --chip:#EBE3D2; --subtle:#F8F2E6; --purple:#6E5A86; --purple-light:#E9E1EF;
+  --bg:#F6EFDF; --paper:#FFFDF7; --ink:#26221C; --muted:#7C7161; --line:#E4D9C4;
+  --green:#3F6330; --green-deep:#2F4D24; --green-soft:#E7EEDD; --chip:#EBE2CF;
+  --blue:#3E6B7A; --blue-soft:#E3ECEF; --orange:#B07A2A; --orange-soft:#F4E9D3;
+  --green2:#4A7A4E; --green2-soft:#E2ECDD; --red:#A64B42; --red-soft:#F3DFDB;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   font-size:16px;-webkit-text-size-adjust:100%}
-.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-a{color:var(--accent);text-decoration:none}
+img{max-width:100%}
+a{color:var(--green);text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
 
-/* 顶部 */
-header{padding:28px 0 8px;text-align:center}
-.art{font-family:"Segoe Script","Bradley Hand","Snell Roundhand","Comic Sans MS",cursive;
-  font-weight:700;font-size:64px;line-height:1.05;color:#111;margin:0}
-.tagline{color:var(--muted);font-size:15px;margin:10px 0 0}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.chip{display:inline-block;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;
-  background:var(--chip);color:var(--muted)}
-.chip.accent{background:var(--accent-light);color:var(--accent-dark)}
-.chip.blue{background:var(--blue-light);color:var(--blue)}
-.chip.orange{background:var(--orange-light);color:var(--orange)}
-.chip.green{background:var(--green-light);color:var(--green)}
+/* ---------- 导航 ---------- */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:saturate(140%) blur(12px);
+  background:rgba(246,239,223,.82);border-bottom:1px solid rgba(63,99,48,.10)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);letter-spacing:-.2px}
+.brand img{width:30px;height:30px;border-radius:9px;box-shadow:0 2px 6px rgba(47,77,36,.18)}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav nav a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:10px;font-weight:600}
+.nav nav a:hover{background:rgba(63,99,48,.08);color:var(--green-deep)}
 
-/* 卡片 */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
-h2{font-size:22px;margin:0 0 6px;letter-spacing:.2px}
-h3{font-size:15px;margin:0 0 4px}
-.lead{color:var(--muted);font-size:14px;margin:0}
-section{margin:34px 0}
-section > h2{text-align:center}
-section > .lead{text-align:center;margin-bottom:18px}
+/* ---------- 首屏 ---------- */
+.hero{position:relative;overflow:hidden;padding:58px 0 54px;text-align:center;
+  background:
+    radial-gradient(120% 78% at 12% 4%, rgba(79,122,58,.20), transparent 62%),
+    radial-gradient(95% 70% at 88% 0%, rgba(62,107,122,.18), transparent 58%),
+    radial-gradient(90% 60% at 50% 108%, rgba(176,122,42,.14), transparent 60%),
+    repeating-linear-gradient(90deg, rgba(63,99,48,.045) 0 22px, rgba(63,99,48,0) 22px 44px),
+    linear-gradient(180deg,#FBF6EA 0%, #F3EAD7 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(63,99,48,.08)}
+.hero .inner{position:relative;z-index:1}
+.logo{width:104px;height:104px;border-radius:26px;display:block;margin:0 auto 20px;
+  box-shadow:0 16px 34px rgba(47,77,36,.22), 0 2px 0 rgba(255,255,255,.7) inset}
+h1.wordmark{font-size:clamp(38px,7vw,62px);line-height:1;margin:0;font-weight:850;letter-spacing:-2px;
+  color:#1F1C17}
+.hero .sub{margin:14px 0 0;font-size:16px;color:#5F5648;font-weight:600}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{display:inline-block;border-radius:999px;padding:5px 13px;font-size:12.5px;font-weight:700;background:var(--chip);color:var(--muted)}
+.chip.accent{background:var(--green-soft);color:var(--green-deep)}
+.chip.blue{background:var(--blue-soft);color:var(--blue)}
+.chip.orange{background:var(--orange-soft);color:var(--orange)}
 
-/* 下载 */
-.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
-.dl .card{display:flex;flex-direction:column;gap:8px}
-.dl .name{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
-.dl .os{font-size:12px;color:var(--muted)}
-.dl ul{margin:4px 0 0 18px;padding:0;font-size:13px;color:var(--muted);line-height:1.65}
-.dl .spacer{flex:1}
-.btn{display:block;width:100%;text-align:center;background:var(--btn);color:#fff;border:0;
-  border-radius:14px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;
-  transition:transform .12s ease, opacity .12s}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(0);opacity:.92}
-.btn.light{background:var(--accent-light);color:var(--accent-dark)}
-.btn.ghost{background:var(--chip);color:var(--ink)}
-.btn[aria-disabled="true"]{background:var(--chip);color:var(--muted);pointer-events:none}
-.mini{font-size:12px;color:var(--muted);text-align:center;margin-top:2px}
-.mini a{color:var(--accent)}
+/* ---------- 三个大图标 ---------- */
+.osrow{display:flex;justify-content:center;align-items:stretch;gap:18px;margin:44px auto 0;flex-wrap:wrap}
+.osbtn{appearance:none;border:1px solid rgba(63,99,48,.14);background:rgba(255,253,247,.94);
+  border-radius:26px;padding:20px 26px 18px;min-width:236px;cursor:pointer;font-family:inherit;
+  display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);
+  box-shadow:0 12px 30px rgba(47,77,36,.12), 0 1px 0 rgba(255,255,255,.9) inset;
+  transition:transform .16s cubic-bezier(.2,.9,.3,1), box-shadow .16s, background .16s}
+.osbtn:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(47,77,36,.20);background:#fff}
+.osbtn:active{transform:translateY(-1px)}
+.osbtn .ic{width:54px;height:54px;margin-bottom:8px;color:var(--green-deep)}
+.osbtn .ic svg{width:100%;height:100%;display:block}
+.osbtn b{font-size:18.5px;font-weight:800;letter-spacing:-.2px}
+.osbtn small{font-size:12.5px;color:var(--muted);font-weight:600}
+.osbtn{position:relative}
+.osbtn.current{border-color:rgba(63,99,48,.5);background:#fff;box-shadow:0 18px 40px rgba(47,77,36,.22), 0 0 0 3px rgba(63,99,48,.12)}
+.osbtn.current::after{content:"当前设备";position:absolute;top:-9px;left:50%;transform:translateX(-50%);
+  font-size:10.5px;font-weight:800;color:var(--green-deep);background:var(--green-soft);
+  border:1px solid rgba(63,99,48,.18);border-radius:999px;padding:1px 9px;white-space:nowrap}
 
-/* 特色 */
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.f{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
-.f .ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
-  font-size:17px;margin-bottom:10px;background:var(--accent-light)}
-.f h3{font-size:14.5px;margin:0 0 2px}
-.f p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+/* ---------- 版本 / 网址 ---------- */
+.verline{margin:30px 0 0;font-size:13.5px;color:var(--muted);font-weight:600}
+.verline b{color:var(--ink)}
+.urlbox{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:rgba(255,253,247,.9);
+  border:1px solid rgba(63,99,48,.16);border-radius:999px;padding:7px 8px 7px 16px;max-width:100%}
+.urlbox span{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.4px}
+.urlbox a{font-size:13.5px;font-weight:700;word-break:break-all}
+.urlbox button{appearance:none;border:0;background:var(--green);color:#fff;font-family:inherit;font-weight:700;
+  font-size:12.5px;padding:6px 13px;border-radius:999px;cursor:pointer}
+.urlbox button:active{opacity:.86}
+.hero .hint{margin:18px 0 0;font-size:12.5px;color:#8A7F6C}
 
-/* 截图 */
+/* ---------- 通用 ---------- */
+section{padding:56px 0 4px}
+.sec-h{text-align:center;margin:0 0 6px;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.4px;font-weight:850}
+.sec-p{text-align:center;color:var(--muted);margin:0 0 30px;font-size:14.5px}
+
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.f{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;
+  box-shadow:0 6px 16px rgba(47,77,36,.05)}
+.f .ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:10px;background:var(--green-soft)}
+.f h3{font-size:15px;margin:0 0 3px;font-weight:800}
+.f p{font-size:13px;color:var(--muted);margin:0;line-height:1.65}
+
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.phone{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:10px}
+.phone{background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:10px}
 .screen{background:var(--bg);border-radius:18px;padding:12px;min-height:300px;overflow:hidden}
-.screen .t{font-family:"Segoe Script",cursive;font-weight:700;font-size:22px;text-align:center;color:#111}
+.screen .t{font-weight:850;font-size:20px;text-align:center;color:#1F1C17;letter-spacing:-.5px}
 .screen .sub{font-size:9.5px;color:var(--muted);text-align:center;margin:2px 0 8px}
 .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.mini-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:6px}
+.mini-card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:6px}
 .mini-card b{font-size:10.5px}
 .mini-card span{display:block;font-size:9px;color:var(--muted);margin-top:1px}
 .bar{height:6px;border-radius:4px;background:var(--chip);margin-top:6px;overflow:hidden}
-.bar i{display:block;height:6px;background:var(--accent);border-radius:4px}
-.opt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 9px;
-  font-size:9.5px;margin-top:5px}
-.opt.ok{border-color:var(--green);background:var(--green-light)}
-.navbar{display:flex;gap:4px;margin-top:10px;background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:4px}
+.bar i{display:block;height:6px;background:var(--green);border-radius:4px}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:9.5px;margin-top:5px}
+.opt.ok{border-color:var(--green2);background:var(--green2-soft)}
+.navbar{display:flex;gap:4px;margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px}
 .navbar span{flex:1;text-align:center;font-size:9px;color:var(--muted);padding:4px 0;border-radius:8px}
-.navbar span.on{background:var(--accent-light);color:var(--accent-dark);font-weight:700}
+.navbar span.on{background:var(--green-soft);color:var(--green-deep);font-weight:700}
 .shot-note{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
 
-/* FAQ */
-.faq{display:grid;gap:10px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+.faq{display:grid;gap:10px;max-width:820px;margin:0 auto}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+summary{cursor:pointer;font-weight:750;font-size:14.5px;list-style:none}
 summary::-webkit-details-marker{display:none}
 details[open] summary{margin-bottom:6px}
 details p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
-code{background:var(--chip);border-radius:6px;padding:1px 6px;font-size:12.5px;
-  font-family:ui-monospace,Menlo,Consolas,monospace}
+code{background:var(--chip);border-radius:6px;padding:1px 6px;font-size:12.5px;font-family:ui-monospace,Menlo,Consolas,monospace}
 
-/* 页脚 */
-footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;text-align:center;
-  color:var(--muted);font-size:12.5px;line-height:1.9}
+footer{border-top:1px solid var(--line);margin-top:52px;padding:26px 0 46px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.95}
 footer a{color:var(--muted);text-decoration:underline}
 
-.qrbox{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap}
-.qrbox img{width:120px;height:120px;border-radius:12px}
-.qrbox .txt{font-size:13px;color:var(--muted);max-width:260px;text-align:left}
+/* ---------- 弹层 ---------- */
+.mask{position:fixed;inset:0;z-index:60;background:rgba(31,28,23,.42);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:20px}
+.mask.on{display:flex}
+.sheet{background:var(--paper);border-radius:26px;max-width:520px;width:100%;padding:26px 24px 22px;
+  box-shadow:0 30px 70px rgba(0,0,0,.28);position:relative;animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(10px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 4px;font-size:20px;font-weight:850;letter-spacing:-.3px;padding-right:34px}
+.sheet .lead{margin:0 0 18px;font-size:13px;color:var(--muted)}
+.sheet .x{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;border:0;
+  background:var(--chip);color:#6B6152;font-size:17px;line-height:1;cursor:pointer;font-family:inherit}
+.steps{list-style:none;margin:0 0 20px;padding:0;counter-reset:s;display:grid;gap:12px}
+.steps li{position:relative;padding-left:38px;font-size:14px;line-height:1.6;color:#3A342B}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;
+  border-radius:50%;background:var(--green-soft);color:var(--green-deep);font-size:13px;font-weight:800;
+  display:flex;align-items:center;justify-content:center}
+.steps b{font-weight:800}
+.sheet .act{display:flex;gap:10px;flex-wrap:wrap}
+.btn{appearance:none;border:0;border-radius:14px;padding:13px 20px;font-size:15px;font-weight:750;font-family:inherit;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,opacity .12s}
+.btn:active{transform:scale(.985);opacity:.92}
+.btn.primary{background:var(--green);color:#fff;flex:1;min-width:190px}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.fileline{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--muted);
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 16px}
+.fileline b{color:var(--ink);font-weight:700}
 
-@media (max-width:820px){
-  .dl{grid-template-columns:1fr}
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);z-index:80;
+  background:#26221C;color:#FBF6EA;font-size:13.5px;font-weight:600;padding:12px 20px;border-radius:999px;
+  box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.22s ease;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:860px){
   .features{grid-template-columns:1fr 1fr}
   .shots{grid-template-columns:1fr;max-width:340px;margin:0 auto}
-  .art{font-size:52px}
 }
-@media (max-width:520px){
+@media (max-width:680px){
+  .nav nav a{padding:8px 8px;font-size:13px}
+  .nav nav a.hide-sm{display:none}
+  .hero{padding:40px 0 42px}
+  .logo{width:86px;height:86px;border-radius:22px}
+  .osrow{gap:12px;margin-top:34px;flex-direction:column;align-items:stretch;padding:0 4px}
+  .osbtn{flex-direction:row;justify-content:flex-start;gap:14px;padding:16px 18px;min-width:0;border-radius:20px}
+  .osbtn .ic{width:42px;height:42px;margin:0;flex:none}
+  .osbtn b{font-size:17px}
+  .osbtn small{margin-left:auto;text-align:right}
+  .osbtn.current::after{display:none}
   .features{grid-template-columns:1fr}
-  .wrap{padding:0 14px}
-  h2{font-size:19px}
+  .urlbox{padding:8px 10px 8px 14px;gap:8px}
+  .urlbox span{display:none}
+  section{padding:44px 0 4px}
 }
 </style>
 </head>
 <body>
 
-<header class="wrap">
-  <h1 class="art">Py.Rev</h1>
-  <p class="tagline">Python 期末复习 · 9 个专题 · 838 道题 · 完全离线</p>
-  <div class="chips">
-    <span class="chip accent">三天到两周的复习计划</span>
-    <span class="chip blue">手机 / 电脑 / 网页</span>
-    <span class="chip green">不用注册，数据在本机</span>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="./web/icon-192.png" alt="">Py.Rev</a>
+    <nav>
+      <a href="#download">下载</a>
+      <a href="#features" class="hide-sm">功能</a>
+      <a href="#faq" class="hide-sm">常见问题</a>
+      <a href="https://awa112.github.io/py.rev/web/" target="_blank" rel="noopener">网页版</a>
+    </nav>
   </div>
 </header>
 
+<div class="hero" id="download">
+  <div class="wrap inner">
+    <img class="logo" src="./web/icon-512.png" alt="Py.Rev">
+    <h1 class="wordmark">Py.Rev</h1>
+    <p class="sub">Python 期末复习 · 838 道题 · 完全离线</p>
+    <div class="chips">
+      <span class="chip accent">三天到两周的复习计划</span>
+      <span class="chip blue">手机 / 电脑 / 网页</span>
+      <span class="chip orange">不用注册，数据在本机</span>
+    </div>
+
+    <div class="osrow">
+      <a class="osbtn" id="btn-android" href="#" data-os="android">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6.9 9.6a5.1 5.1 0 0 1 10.2 0z" fill="currentColor"/>
+            <rect x="4.3" y="9.4" width="15.4" height="11" rx="3.1" fill="currentColor"/>
+            <path d="M8.1 4.2 7 2.3M15.9 4.2 17 2.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="9.4" cy="7.1" r="0.85" fill="#FFFDF7"/>
+            <circle cx="14.6" cy="7.1" r="0.85" fill="#FFFDF7"/>
+          </svg>
+        </span>
+        <b>安卓版下载</b>
+        <small id="apk-size">APK · 6.8 MB</small>
+      </a>
+
+      <button class="osbtn" id="btn-ios" data-os="ios">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16.9 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.8-1.7 0-3.2 1-4.1 2.5-1.8 3-.5 7.5 1.3 9.9.9 1.2 1.9 2.6 3.2 2.5 1.3-.1 1.8-.8 3.3-.8 1.5 0 2 .8 3.3.8 1.4 0 2.2-1.2 3-2.5.9-1.4 1.3-2.7 1.4-2.8-.1 0-2.8-1.1-2.8-3.9zM14.4 5.3c.7-.8 1.1-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.3z"/>
+          </svg>
+        </span>
+        <b>iPhone / iPad</b>
+        <small>用 Safari 添加</small>
+      </button>
+
+      <button class="osbtn" id="btn-win" data-os="win">
+        <span class="ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3.3 6.5 10.7 5.5v5.9H3.3zM11.6 5.4 20.7 4.2v7.2h-9.1zM3.3 12.5h7.4v5.9L3.3 17.4zM11.6 12.5h9.1v7.2l-9.1-1.2z"/>
+          </svg>
+        </span>
+        <b>Windows 版</b>
+        <small>解压即用</small>
+      </button>
+    </div>
+
+    <p class="verline"><b>v5.13</b> · 2026-12-09 · 安卓包 6.8 MB · 电脑包 0.3 MB</p>
+
+    <div class="urlbox">
+      <span>网址</span>
+      <a href="https://awa112.github.io/py.rev/">https://awa112.github.io/py.rev/</a>
+      <button id="copy-top" type="button">复制</button>
+    </div>
+
+    <p class="hint">安卓点一下就下载；iPhone 请用 Safari 打开；电脑解压后双击 <code>Py.Rev.html</code></p>
+  </div>
+</div>
+
 <div class="wrap">
 
-  <section id="download">
-    <h2>选一个装</h2>
-    <p class="lead">三个端内容完全一样，挑你手上正在用的那个</p>
-    <div class="dl">
-
-      <div class="card">
-        <div class="name">📱 安卓手机</div>
-        <div class="os">Android 8.0 及以上 · 6.6 MB</div>
-        <ul>
-          <li>内置 Python 运行时，能直接跑代码</li>
-          <li>每晚提醒、后台计时</li>
-          <li>装完不用再联网</li>
-        </ul>
-        <div class="spacer"></div>
-        <a class="btn" id="dl-android" href="#" download>下载 APK</a>
-        <div class="mini"><a id="dl-android-alt" href="#">下载慢？用 GitHub 原链</a></div>
-      </div>
-
-      <div class="card">
-        <div class="name">💻 Windows</div>
-        <div class="os">Windows 10 / 11 · 打包中</div>
-        <ul>
-          <li>解压即用，不用安装</li>
-          <li>自带 Python 运行时</li>
-          <li>没有系统通知，靠自觉</li>
-        </ul>
-        <div class="spacer"></div>
-        <a class="btn" id="dl-windows" href="#" download>下载 Windows 版</a>
-        <div class="mini" id="dl-windows-note">下载后解压，双击 <code>Py.Rev.exe</code></div>
-      </div>
-
-      <div class="card">
-        <div class="name">🌐 网页 / iPhone</div>
-        <div class="os">任何浏览器 · 不用安装</div>
-        <ul>
-          <li>iPhone 用 Safari 打开，加到主屏幕</li>
-          <li>断网也能刷题（首次加载后）</li>
-          <li>苹果限制：没有后台提醒</li>
-        </ul>
-        <div class="spacer"></div>
-        <a class="btn light" id="dl-web" href="#">打开网页版</a>
-        <div class="mini">安卓和 Windows 也能打开，只是不如 App 顺手</div>
-      </div>
-
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <div class="qrbox">
-        <img id="qr" alt="扫码打开下载页" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQMAAACZOPi8AAAABlBMVEU+LiL9+fAqAmGpAAABD0lEQVR42u2Zyw6DMAwEV/3/f3ZV4seGHrgzCRIEk9PKGW+M4mnorGCv0BqRsxWb6EdP400rVKIpSok1ryhRj99DpYRanytK1uN6l72h9SjaXEhB6zEqRNMDzI+c3C5sfenS26qEh8H1thIlq8xSC7hfFkAVuwHJEJEfMSRJJcbc8vhRuZF3yxKmHubF+kQT9QXJj2ZHl99otCD3y1RYZ6yg/JArUuQoL0LUwziqMIsK9WOb9diYCuVpVdvB6WQMMT+qAeS9EPD5ZSqu2VXsfol7pXWSgPsf1ULtPYOtL247plOWn7j90/CWcp9n0Hrcfk+x++tm0422aH6YNsLmh8Fi+iC9h7D+4/zfPyv+xhfq2S2/EkOmrQAAAABJRU5ErkJggg==">
-        <div class="txt">
-          <b>扫码发到群里</b><br>
-          微信里点 APK 会被拦，要让对方点右上角「···」→「在浏览器中打开」。
-          装过旧版直接覆盖，进度不会丢。
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>它能做什么</h2>
-    <p class="lead">不是把题库堆在一起，是按考试怎么考来组织</p>
+  <section id="features">
+    <h2 class="sec-h">它能做什么</h2>
+    <p class="sec-p">不是把题库堆在一起，是按考试怎么考来组织</p>
     <div class="features">
       <div class="f"><div class="ico">📚</div><h3>838 道题，9 个专题</h3>
         <p>计算机基础、流程控制、列表元组、字典集合、函数、文件、中文文本、pandas，按易中难分。</p></div>
@@ -234,8 +295,8 @@ footer a{color:var(--muted);text-decoration:underline}
   </section>
 
   <section>
-    <h2>长这样</h2>
-    <p class="lead">米色纸感、卡片式，手机上单手能点</p>
+    <h2 class="sec-h">长这样</h2>
+    <p class="sec-p">米色纸感、卡片式，手机上单手能点</p>
     <div class="shots">
       <div class="phone"><div class="screen">
         <div class="t">Py.Rev</div>
@@ -264,7 +325,7 @@ footer a{color:var(--muted);text-decoration:underline}
           <div class="opt ok">B. 2 4 6 ✓</div>
           <div class="opt">C. 0 2 4</div>
         </div>
-        <div class="mini-card"><b style="color:var(--accent-dark)">解析</b>
+        <div class="mini-card"><b style="color:var(--green-deep)">解析</b>
           <span>range(1,4) 取 1、2、3，乘 2 就是 2 4 6；end=' ' 让它们排一行。</span></div>
       </div></div>
 
@@ -274,70 +335,204 @@ footer a{color:var(--muted);text-decoration:underline}
         <div class="mini-card"><b>01 计算机基础和 Python 简介</b><span>已读 · 4 节 · 6 个实操</span></div>
         <div class="mini-card"><b>02 编写简单的程序</b><span>已读 · 3 节</span></div>
         <div class="mini-card"><b>03 程序流程控制</b><span>未读 · 5 节</span></div>
-        <div class="mini-card" style="background:var(--accent-light)">
-          <b style="color:var(--accent-dark)">速记</b>
-          <span style="color:var(--accent-dark)">if 后面别忘了冒号，elif 可以有很多个，else 最多一个。</span></div>
+        <div class="mini-card" style="background:var(--green-soft)">
+          <b style="color:var(--green-deep)">速记</b>
+          <span style="color:var(--green-deep)">if 后面别忘了冒号，elif 可以有很多个，else 最多一个。</span></div>
       </div></div>
     </div>
     <p class="shot-note">上面是按真实界面重绘的示意图，不是截图</p>
   </section>
 
-  <section>
-    <h2>装之前要知道的</h2>
+  <section id="faq">
+    <h2 class="sec-h">装之前要知道的</h2>
+    <p class="sec-p">点不开、装不上，多半是下面这几条</p>
     <div class="faq">
+      <details><summary>安卓点了没反应 / 下载很慢？</summary>
+        <p>用手机自带浏览器（Chrome、Edge、系统浏览器）打开这个页面再点。如果卡住，点弹层里的「GitHub 原链」换一个地址下。装了不放心来源，安卓会提示「未知来源」，允许一次就好。</p></details>
       <details><summary>微信里点了下载没反应？</summary>
-        <p>微信会拦 APK。点右上角「···」→「在浏览器中打开」，或者复制链接到 Chrome / 系统浏览器里下载。</p></details>
+        <p>微信会拦 APK。点右上角「···」→「在浏览器中打开」，或者复制上面的网址到浏览器里下载。</p></details>
       <details><summary>装过旧版，需要先卸载吗？</summary>
-        <p>不需要。签名一致，直接覆盖安装，进度、错题、已读章节都保留。只有换签名（比如别人重新打包）才会提示装不上。</p></details>
+        <p>不需要。签名一致，直接覆盖安装，进度、错题、已读章节都保留。</p></details>
+      <details><summary>iPhone 怎么装？</summary>
+        <p>苹果不给网页应用装成 App，只能「添加到主屏幕」：Safari 打开网页版 → 底部「分享」→「添加到主屏幕」。之后全屏、断网可用，但没有后台提醒。点上面的 iPhone 图标会给出完整步骤。</p></details>
+      <details><summary>Windows 版要装吗？</summary>
+        <p>不用。下载电脑包 → 解压 → 双击 <code>Py.Rev.html</code>，用 Edge / Chrome 打开。也可以把它「安装成应用」，就有独立窗口和桌面图标。</p></details>
       <details><summary>我的数据会上传吗？</summary>
-        <p>不会。题目、进度、错题全在本机。只有「检查更新」会拉一个几 KB 的公告文件，关掉之后完全不联网。</p></details>
-      <details><summary>iPhone 怎么用？</summary>
-        <p>用 Safari 打开网页版 → 点「分享」→「添加到主屏幕」。之后像 App 一样全屏，断网也能刷题；苹果不允许网页弹后台通知，所以没有每晚提醒。</p></details>
-      <details><summary>电脑版要不要装？</summary>
-        <p>不用安装，解压后双击 <code>Py.Rev.exe</code> 就能用。第一次打开 Windows 可能提示「已保护你的电脑」，点「更多信息」→「仍要运行」即可（没做数字签名）。</p></details>
+        <p>不会。题目、进度、错题全在本机。卸载或清浏览器数据才会丢，别用无痕模式。</p></details>
       <details><summary>以后怎么更新？</summary>
-        <p>App 里「我的 → 检查更新」能看到新版本和更新说明；回到这个页面下载新版覆盖安装即可。</p></details>
+        <p>App 里「我的 → 检查更新」能看到新版本说明；回到这个页面下新版覆盖安装即可。</p></details>
     </div>
   </section>
 
   <footer>
-    <div>Py.Rev <span id="ver">1.0</span> · 838 题 · 270 道变式 · 19 章教程 · 717 条套路</div>
+    <div>Py.Rev <span id="ver-foot">5.13</span> · 838 题 · 270 道变式 · 19 章教程 · 717 条套路</div>
     <div>题库参照各校期末常见题型改编，不是逐字真题。学习辅助工具，不保证提分。</div>
-    <div><a href="https://docs.qq.com/form/page/DSktSeUNsYmhJZEF3" target="_blank" rel="noopener">问题反馈</a>
-      · <a href="https://github.com/awa112/py.rev/releases" target="_blank" rel="noopener">更新记录</a></div>
+    <div>
+      <a href="https://awa112.github.io/py.rev/">下载页</a> ·
+      <a href="https://awa112.github.io/py.rev/web/">网页版</a> ·
+      <a href="https://github.com/awa112/py.rev/releases" target="_blank" rel="noopener">全部版本</a> ·
+      <a href="https://docs.qq.com/form/page/DSktSeUNsYmhJZEF3" target="_blank" rel="noopener">问题反馈</a>
+    </div>
   </footer>
 
 </div>
 
+<!-- 弹层 -->
+<div class="mask" id="mask">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="x" id="sheet-x" aria-label="关闭">×</button>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-/* ---- 三端地址：换版本时只改这里 ---- */
+/* ================= 三端地址：换版本只改这里 ================= */
+const SITE = "https://awa112.github.io/py.rev/";
 const CONFIG = {
   version: "5.13",
-  android:     "https://ghfast.top/https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev.apk",
-  androidAlt:  "https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev.apk",
-  windows:     null,   /* 桌面版压缩包还没有上传，先显示“准备中”；有了就把地址填这里 */
-  web:         "./web/",
-  qrTarget:    "https://github.com/awa112/py.rev/releases"
+  released: "2026-12-09",
+  apk:      "https://ghfast.top/https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev.apk",
+  apkAlt:   "https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev.apk",
+  winZip:   "https://ghfast.top/https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev-Windows.zip",
+  winAlt:   "https://github.com/awa112/py.rev/releases/download/v5.13/Py.Rev-Windows.zip",
+  web:      SITE + "web/",
+  releases: "https://github.com/awa112/py.rev/releases"
 };
 
-const $ = id => document.getElementById(id);
-$("dl-android").href = CONFIG.android;
-$("dl-android-alt").href = CONFIG.androidAlt;
-$("dl-web").href = CONFIG.web;
-$("ver").textContent = CONFIG.version;
+const $ = s => document.querySelector(s);
+const mask = $("#mask"), sheetBody = $("#sheet-body"), toastEl = $("#toast");
+let toastTimer;
 
-const win = $("dl-windows");
-if (CONFIG.windows) {
-  win.href = CONFIG.windows;
-} else {
-  win.setAttribute("aria-disabled", "true");
-  win.textContent = "Windows 版准备中";
-  $("dl-windows-note").textContent = "还在打包，暂时先用手机或网页版";
+function toast(msg, ms = 2600) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("on"), ms);
+}
+function openSheet(html) {
+  sheetBody.innerHTML = html;
+  mask.classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function closeSheet() {
+  mask.classList.remove("on");
+  document.body.style.overflow = "";
+  sheetBody.innerHTML = "";
+}
+mask.addEventListener("click", e => { if (e.target === mask) closeSheet(); });
+$("#sheet-x").addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+async function copyText(text, okMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(okMsg || "已复制");
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(okMsg || "已复制"); }
+    catch (e) { toast("复制失败，长按上面的地址手动复制"); }
+    ta.remove();
+  }
+}
+$("#copy-top").addEventListener("click", () => copyText(SITE, "网址已复制，发到手机上就能打开"));
+
+/* ---------------- 安卓：点了就下 ---------------- */
+const UA = navigator.userAgent || "";
+const inApp = /MicroMessenger|QQ\/|MQQBrowser|Weibo/i.test(UA);
+const isIOS = /iPhone|iPad|iPod/i.test(UA);
+
+function androidSheet() {
+  openSheet(`
+    <h3>下载 Py.Rev 安卓版</h3>
+    <p class="lead">APK 6.8 MB，安卓 8.0 以上；装过旧版直接覆盖，进度不丢</p>
+    <div class="act" style="flex-direction:column;margin-bottom:16px">
+      <a class="btn primary" href="${CONFIG.apk}" download="Py.Rev.apk">下载 APK（国内镜像，快）</a>
+      <a class="btn ghost" href="${CONFIG.apkAlt}" rel="noopener">GitHub 原链</a>
+      <button class="btn ghost" type="button" onclick="copyText('${CONFIG.apk}','APK 链接已复制')">复制 APK 链接</button>
+    </div>
+    <ol class="steps" style="margin-bottom:0">
+      <li>下载完点通知栏里的文件，允许「未知来源」→ 安装</li>
+      <li>微信 / QQ 里点下载会被拦，点右上角「···」→「在浏览器中打开」</li>
+      <li>装不上先卸载旧版再装（换了签名才会这样）</li>
+    </ol>
+  `);
 }
 
-/* 二维码：优先用页面里内嵌的图，没有就不显示 */
-const qr = $("qr");
-if (!qr.getAttribute("src")) qr.style.display = "none";
+const btnAndroid = $("#btn-android");
+btnAndroid.href = CONFIG.apk;
+btnAndroid.setAttribute("download", "Py.Rev.apk");
+btnAndroid.addEventListener("click", e => {
+  if (isIOS) {
+    e.preventDefault();
+    toast("iPhone 装不了安卓包，点旁边的 iPhone 按钮");
+    $("#btn-ios").click();
+    return;
+  }
+  if (inApp) {
+    e.preventDefault();
+    androidSheet();
+    return;
+  }
+  toast("开始下载 Py.Rev.apk …，没反应就再点一次");
+});
+
+/* ---------------- 苹果：Safari 添加步骤 ---------------- */
+$("#btn-ios").addEventListener("click", () => {
+  openSheet(`
+    <h3>iPhone / iPad 怎么用</h3>
+    <p class="lead">苹果不允许网页应用直接安装，用 Safari「添加到主屏幕」，效果和 App 一样</p>
+    <ol class="steps">
+      <li>用 <b>Safari</b> 打开 <a href="${CONFIG.web}" target="_blank" rel="noopener">${CONFIG.web}</a>
+        （微信里打开的，点右上角「···」→「在默认浏览器中打开」）</li>
+      <li>点屏幕底部中间的 <b>分享</b> 按钮（方框带向上箭头）</li>
+      <li>往下滑，选 <b>「添加到主屏幕」</b>，名字改成 Py.Rev，点「添加」</li>
+      <li>回桌面，点新图标就能全屏刷题；打开过一次之后断网也能用，
+        但苹果不给网页推送，所以没有每晚提醒</li>
+    </ol>
+    <div class="act">
+      <a class="btn primary" href="${CONFIG.web}" target="_blank" rel="noopener">用 Safari 打开网页版</a>
+      <button class="btn ghost" type="button" onclick="copyText('${CONFIG.web}','网页版链接已复制')">复制链接</button>
+    </div>
+    <p class="lead" style="margin:14px 0 0">用不惯网页版：借一台安卓手机或电脑做，进度可以各自记，内容完全一样。</p>
+  `);
+});
+
+/* ---------------- Windows：给电脑下载链接 ---------------- */
+$("#btn-win").addEventListener("click", () => {
+  openSheet(`
+    <h3>Windows 版下载</h3>
+    <p class="lead">绿色包，不解压也能直接点开网页版</p>
+    <div class="fileline"><span>Py.Rev-Windows.zip · 解压后双击 Py.Rev.html</span><b>0.3 MB</b></div>
+    <div class="act" style="flex-direction:column;margin-bottom:18px">
+      <a class="btn primary" href="${CONFIG.winZip}" download="Py.Rev-Windows.zip">下载电脑版（镜像）</a>
+      <a class="btn ghost" href="${CONFIG.winAlt}" rel="noopener">GitHub 原链</a>
+      <button class="btn ghost" type="button" onclick="copyText('${CONFIG.winAlt}','下载链接已复制')">复制下载链接</button>
+    </div>
+    <ol class="steps" style="margin-bottom:0">
+      <li>解压 zip，双击里面的 <b>Py.Rev.html</b>，用 Edge 或 Chrome 打开</li>
+      <li>想要独立窗口：Edge 地址栏右侧点「安装」，或在菜单里选「应用 → 将此站点作为应用安装」</li>
+      <li>不想下载也行，直接打开 <a href="${CONFIG.web}" target="_blank" rel="noopener">网页版</a>，功能一模一样</li>
+    </ol>
+  `);
+});
+
+/* ---------------- 标记当前设备 ---------------- */
+(function markCurrent() {
+  const ua = navigator.userAgent || "";
+  let os = "";
+  if (/iPhone|iPad|iPod|Macintosh.*Mobile/i.test(ua)) os = "ios";
+  else if (/Android/i.test(ua)) os = "android";
+  else if (/Windows|Macintosh|Linux|CrOS/i.test(ua)) os = "win";
+  const el = document.querySelector('.osbtn[data-os="' + os + '"]');
+  if (el) el.classList.add("current");
+})();
+
+/* ---------------- 数字从配置来 ---------------- */
+$("#ver-foot").textContent = CONFIG.version;
 </script>
 </body>
 </html>
