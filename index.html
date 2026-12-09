@@ -179,11 +179,17 @@ h2.sec{font-size:clamp(26px,3.6vw,40px);line-height:1.12;letter-spacing:-.035em;
 .night::before{content:"";position:absolute;inset:0;opacity:.35;
   background-image:radial-gradient(rgba(255,255,255,.20) 1px, transparent 1px);background-size:22px 22px;
   mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent)}
+.night .wrap{position:relative;z-index:2}
+.night .glow{position:absolute;z-index:1;width:720px;height:720px;border-radius:50%;pointer-events:none;filter:blur(10px);
+  background:radial-gradient(circle,rgba(128,170,96,.34),transparent 66%);animation:drift 18s ease-in-out infinite alternate}
+.night .glow.g2{width:520px;height:520px;right:-60px;bottom:-120px;left:auto;top:auto;
+  background:radial-gradient(circle,rgba(190,150,70,.26),transparent 66%);animation-duration:23s;animation-delay:-6s}
+@keyframes drift{0%{transform:translate(-8%,-6%) scale(1)}100%{transform:translate(10%,8%) scale(1.12)}}
 .night .kicker{color:#A9C48C}
 .night h2.sec{color:#fff}
 .night .sec-sub{color:#AEBB9D}
 .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
-.phone{background:rgba(255,252,244,.96);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:9px;
+.phone{color:var(--ink);background:rgba(255,252,244,.96);border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:9px;
   box-shadow:0 40px 70px -30px rgba(0,0,0,.75);animation:floaty 7s ease-in-out infinite}
 .phone:nth-child(2){animation-delay:-2.4s}
 .phone:nth-child(3){animation-delay:-4.7s}
@@ -457,6 +463,7 @@ footer a:hover{color:var(--green)}
 
 <!-- ================= 界面 ================= -->
 <section class="night" id="screens">
+  <div class="glow" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
   <div class="wrap">
     <span class="kicker rv">Look &amp; feel</span>
     <h2 class="sec rv">长这样</h2>
@@ -466,7 +473,7 @@ footer a:hover{color:var(--green)}
         <div class="t">Py.Rev</div>
         <div class="sub">标准冲刺 · 7 天 · 9 个专题</div>
         <div class="mini-card">
-          <div class="row"><span class="chip accent" style="font-size:8.5px;padding:2px 7px;background:#E6EEDB;color:#2A4620;border-radius:999px;font-weight:700">DAY 03 / 7</span>
+          <div class="row"><span class="chip accent" style="display:inline-block;font-size:8.5px;padding:2px 7px;background:#E6EEDB;color:#2A4620;border-radius:999px;font-weight:700">DAY 03 / 7</span>
             <span style="font-size:9px;color:#7A6F5D">12 月 9 日 · 周三</span></div>
           <b style="display:block;margin-top:6px">今天主攻 程序流程控制</b>
           <span>今日目标 7 / 10 题</span>
@@ -481,7 +488,7 @@ footer a:hover{color:var(--green)}
         <div class="t">Py.Rev</div>
         <div class="sub">题库 · 第 4 题 / 共 10 题</div>
         <div class="mini-card">
-          <span style="font-size:8.5px;padding:2px 7px;background:#E6EEDB;color:#2A4620;border-radius:999px;font-weight:700">程序流程控制</span>
+          <span style="display:inline-block;font-size:8.5px;padding:2px 7px;background:#E6EEDB;color:#2A4620;border-radius:999px;font-weight:700">程序流程控制</span>
           <b style="display:block;margin-top:6px">下面代码输出什么？</b>
           <div style="background:#12200E;color:#DDE8CF;border-radius:8px;padding:8px;font-size:9px;
                font-family:ui-monospace,monospace;margin-top:6px">for i in range(1, 4):<br>&nbsp;&nbsp;print(i * 2, end=' ')</div>
@@ -860,6 +867,25 @@ if (counters.length) {
 
   if (reduce) { drawStatic(performance.now()); addEventListener("resize", () => drawStatic(performance.now())); }
   else requestAnimationFrame(frame);
+})();
+
+/* ---------------- 首屏视差 ---------------- */
+(function heroParallax() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const center = document.querySelector(".center");
+  const dock = document.querySelector(".dock");
+  if (!center) return;
+  let raf = 0;
+  function apply() {
+    raf = 0;
+    if (window.innerWidth < 760) return;
+    const y = Math.min(window.scrollY, window.innerHeight);
+    const k = y / window.innerHeight;
+    center.style.transform = "translateY(" + (y * 0.16) + "px)";
+    center.style.opacity = String(Math.max(0, 1 - k * 1.25));
+    if (dock) { dock.style.transform = "translateY(" + (y * 0.05) + "px)"; dock.style.opacity = String(Math.max(0, 1 - k * .9)); }
+  }
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(apply); }, { passive: true });
 })();
 
 /* ---------------- toast / 版本 ---------------- */
