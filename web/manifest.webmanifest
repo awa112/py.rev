@@ -1,0 +1,30 @@
+{
+ "name": "Py.Rev · Python 期末复习",
+ "short_name": "Py.Rev",
+ "description": "9 个期末专题、838 道题 + 270 道变式、判题引擎、错题复测。全离线。",
+ "lang": "zh-CN",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#F4EDDD",
+ "theme_color": "#F4EDDD",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
