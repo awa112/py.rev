@@ -1,0 +1,94 @@
+name: 更新排行榜
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"     # 每 5 分钟跑一次，GitHub 可能再延迟 5–15 分钟
+  workflow_dispatch:           # 也可以在 Actions 页手动点一次
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 从 PostHog 汇总成绩，写 leaderboard.json
+        env:
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+          POSTHOG_PROJECT: "802498"
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from datetime import datetime, timezone, timedelta
+
+          KEY = os.environ.get("POSTHOG_KEY", "")
+          PROJECT = os.environ.get("POSTHOG_PROJECT", "802498")
+          API = "https://us.posthog.com/api/projects/%s/query/" % PROJECT
+          CST = timezone(timedelta(hours=8))
+
+          if not KEY:
+              raise SystemExit("缺少 POSTHOG_KEY：仓库 Settings -> Secrets and variables -> Actions 里加一条")
+
+          def q(sql):
+              body = json.dumps({"query": {"kind": "HogQLQuery", "query": sql}}).encode()
+              req = urllib.request.Request(API, data=body, headers={
+                  "Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  d = json.load(r)
+              if d.get("error"):
+                  raise RuntimeError(d["error"])
+              return d.get("results") or []
+
+          rows = q("""
+              SELECT properties.nick, properties.correct, properties.streak,
+                     properties.stars, properties.levels, properties.guest,
+                     max(timestamp) AS t
+              FROM events
+              WHERE event = 'leaderboard_submit'
+                AND timestamp >= now() - INTERVAL 60 DAY
+              GROUP BY properties.guest, properties.nick, properties.correct,
+                       properties.streak, properties.stars, properties.levels
+              ORDER BY t DESC
+              LIMIT 2000
+          """)
+
+          seen, entries = set(), []
+          for nick, correct, streak, stars, levels, guest, _ in rows:
+              key = guest or nick
+              if key in seen:
+                  continue
+              if (nick or "").startswith("测试号"):   # 测试账号不进正式榜，删掉这行就会进
+                  continue
+              seen.add(key)
+              entries.append({
+                  "n": (nick or "游客")[:16],
+                  "s": int(correct or 0),
+                  "d": int(streak or 0),
+                  "l": int(levels or 0),
+                  "st": int(stars or 0),
+                  "g": guest or "",
+              })
+          entries.sort(key=lambda e: (-e["s"], -e["d"], -e["st"]))
+          payload = {
+              "updated": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
+              "count": len(entries),
+              "entries": entries[:100],
+          }
+          with open("leaderboard.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False, indent=1)
+          print("榜单 %d 人" % len(entries))
+          PY
+
+      - name: 有变化就提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions@github.com"
+          git add leaderboard.json
+          if git diff --staged --quiet; then
+            echo "没有变化"
+          else
+            git commit -m "chore: 更新排行榜"
+            git push
+          fi
