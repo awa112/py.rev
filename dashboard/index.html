@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Py.Rev · 数据看板</title>
+<style>
+:root{--bg:#F4EDDD;--surface:#FDF9F0;--ink:#2E2A24;--muted:#857A67;--line:#E3D9C6;
+--accent:#4F7A3A;--accent-dark:#3E5F2E;--accent-light:#E4EBD8;--warn:#B07A2A;--bad:#A64B42;--ok:#4A7A4E;--blue:#3E6B7A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:5;background:rgba(253,249,240,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.bar{max-width:960px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar h1{font-size:15px;margin:0;flex:1;min-width:150px}
+.bar small{color:var(--muted);font-weight:400}
+main{max-width:960px;margin:0 auto;padding:14px 18px 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+h2{font-size:14px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.metric{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.metric b{display:block;font-size:22px;line-height:1.2}
+.metric span{font-size:11px;color:var(--muted)}
+.cfg{display:grid;gap:8px}
+input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:13px}
+button{padding:8px 12px;border:0;border-radius:11px;background:var(--accent);color:#fff;font-weight:600;font-size:12.5px;cursor:pointer}
+button.ghost{background:var(--accent-light);color:var(--accent-dark)}
+button.mini{padding:5px 9px;font-size:11.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:5px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.err{color:var(--bad);font-size:12.5px;white-space:pre-wrap;margin-bottom:10px}
+svg{width:100%;height:170px;display:block}
+.matrix td{text-align:center;font-size:11px;padding:4px 2px;border:1px solid var(--line)}
+.matrix th{text-align:center;font-size:10.5px}
+footer{max-width:960px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:11.5px}
+@media(min-width:700px){.metrics{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1>Py.Rev 数据看板 <small id="ts">未加载</small></h1>
+    <select id="range" style="padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)">
+      <option value="7">近 7 天</option>
+      <option value="30" selected>近 30 天</option>
+      <option value="90">近 90 天</option>
+    </select>
+    <select id="platform" style="padding:6px 8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink)">
+      <option value="all">全部平台</option>
+      <option value="android">Android</option>
+      <option value="web">网页</option>
+      <option value="ios">iOS</option>
+    </select>
+    <label class="muted" style="display:flex;align-items:center;gap:5px;cursor:pointer">
+      <input type="checkbox" id="excludeSim" style="width:auto" checked> 排除模拟
+    </label>
+    <button class="ghost mini" id="auto">自动刷新：开</button>
+    <button class="mini" id="refresh">刷新</button>
+    <button class="ghost mini" id="csv">导出 CSV</button>
+  </div>
+</header>
+<main>
+  <div class="card" id="cfgCard">
+    <h2>连接 PostHog</h2>
+    <div class="muted">填一次存在本机。用只有 query:read 权限的 Personal API Key（phx_ 开头），不要填 phc_ 开头的上报 Key。</div>
+    <div class="cfg" style="margin-top:10px">
+      <input id="key" placeholder="Personal API Key（phx_ 开头）">
+      <input id="pid" placeholder="Project ID（数字）">
+      <div class="row"><button id="save">保存并加载</button>
+        <button class="ghost mini" id="reset">重置连接</button>
+        <span class="muted" id="cfgMsg"></span></div>
+    </div>
+  </div>
+
+  <div class="err" id="err"></div>
+
+  <div class="metrics">
+    <div class="metric"><b id="m-dau">–</b><span>今日活跃 DAU</span></div>
+    <div class="metric"><b id="m-wau">–</b><span>7 日活跃 WAU</span></div>
+    <div class="metric"><b id="m-mau">–</b><span>30 日活跃 MAU</span></div>
+    <div class="metric"><b id="m-new">–</b><span>今日新增</span></div>
+    <div class="metric"><b id="m-d1">–</b><span>次日留存</span></div>
+    <div class="metric"><b id="m-d7">–</b><span>7 日留存</span></div>
+    <div class="metric"><b id="m-users">–</b><span>总用户数</span></div>
+    <div class="metric"><b id="m-events">–</b><span>总事件数</span></div>
+    <div class="metric"><b id="m-dg">–</b><span>今日副本场次</span></div>
+    <div class="metric"><b id="m-dgu">–</b><span>副本参与人数</span></div>
+    <div class="metric"><b id="m-dgf">–</b><span>平均到达层数</span></div>
+    <div class="metric"><b id="m-dgb">–</b><span>最高层数</span></div>
+  </div>
+
+  <div class="card"><h2>活跃与新增</h2><div id="chart-dau"></div><div class="muted" id="legend-dau"></div></div>
+  <div class="card"><h2>留存矩阵</h2><div class="muted">行 = 首次使用日，列 = 之后第 N 天还有事件的比例。</div><div id="matrix"></div></div>
+  <div class="card"><h2>转化漏斗</h2><div class="muted">打开 → 答题 → 完成今日任务 → 用过任意功能（按独立用户近似计算）</div><div id="funnel"></div></div>
+  <div class="card"><h2>功能使用</h2><div id="features"></div></div>
+  <div class="card"><h2>功能趋势</h2><div class="muted">Top 5 功能每天的使用次数</div><div id="feature-trend"></div></div>
+  <div class="card"><h2>专题正确率</h2><div id="topics"></div></div>
+  <div class="card"><h2>答题量 / 正确率趋势</h2><div id="answer-trend"></div></div>
+  <div class="card"><h2>错得最多的题</h2><div class="muted">至少被答过 3 次才统计</div><div id="wrong"></div></div>
+  <div class="card"><h2>设备与版本</h2><div id="devices"></div></div>
+  <div class="card"><h2>学习强度</h2><div id="intensity"></div></div>
+  <div class="card"><h2>副本 · 每日场次</h2><div class="muted">dungeon_finish 事件，一天打多少局</div><div id="dg-trend"></div></div>
+  <div class="card"><h2>副本 · 层数分布</h2><div class="muted">打到第几层就退了，用来判断难度曲线</div><div id="dg-floor"></div></div>
+  <div class="card"><h2>副本 · 宠物使用</h2><div class="muted">按宠物名统计，自绘宠物未改名时会显示默认名</div><div id="dg-pet"></div></div>
+  <div class="card"><h2>副本 · 排行提交</h2><div class="muted">打完有没有提交成绩，转化低说明入口或规则劝退</div><div id="dg-funnel"></div></div>
+  <div class="card"><h2>最近事件</h2><div id="latest"></div></div>
+</main>
+<footer>数据来自 PostHog Query API，Key 只存在本机 localStorage。默认每 60 秒刷新一次。</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const LS_KEY = 'pyrev_dashboard_key', LS_PID = 'pyrev_dashboard_pid';
+/* 预置：这台设备打开就能用；换 key 点「重置连接」 */
+const DEFAULT_KEY = '', DEFAULT_PID = '';
+let autoTimer = null, autoOn = true, lastData = null;
+
+function cfg() { return { key: $('key').value.trim(), pid: $('pid').value.trim() }; }
+function saveCfg() {
+  localStorage.setItem(LS_KEY, $('key').value.trim());
+  localStorage.setItem(LS_PID, $('pid').value.trim());
+  $('cfgMsg').textContent = '已保存';
+  refresh();
+}
+function loadCfg() {
+  $('key').value = localStorage.getItem(LS_KEY) || DEFAULT_KEY;
+  $('pid').value = localStorage.getItem(LS_PID) || DEFAULT_PID;
+  if ($('key').value && $('pid').value) $('cfgCard').style.display = 'none';
+}
+
+function ex() {
+  return $('excludeSim').checked ? ' AND coalesce(properties.simulated, false) = false' : '';
+}
+function days() { return $('range').value; }
+function pf() {
+  const v = $('platform').value;
+  if (v === 'all') return '';
+  return " AND coalesce(properties.platform, 'android') = '" + v + "'";
+}
+
+async function hogql(query) {
+  const { key, pid } = cfg();
+  if (!key || !pid) throw new Error('先填 API Key 和 Project ID');
+  if (key.startsWith('phc_')) throw new Error('这是上报用的 Project Key（phc_），请换成 Personal API Key（phx_）');
+  const res = await fetch('https://us.posthog.com/api/projects/' + pid + '/query/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+    body: JSON.stringify({ query: { kind: 'HogQLQuery', query } })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data && (data.detail || data.error)) || ('HTTP ' + res.status));
+  return data.results || [];
+}
+
+const fmt = n => (n === null || n === undefined) ? '–' : String(n);
+const pct = n => (n === null || n === undefined) ? '–' : (n * 100).toFixed(1) + '%';
+const d10 = v => String(v).slice(0, 10);
+
+function svgLine(series, labels, box, colors, height) {
+  const w = 900, h = height || 170, pad = 26;
+  if (!labels.length) { box.innerHTML = '<div class="muted">暂无数据</div>'; return; }
+  const max = Math.max(1, ...series.flatMap(s => s.values));
+  const stepX = labels.length > 1 ? (w - pad * 2) / (labels.length - 1) : 0;
+  const y = v => h - pad - (v / max) * (h - pad * 2);
+  let out = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">';
+  out += '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#E3D9C6"/>';
+  series.forEach((s, si) => {
+    const pts = s.values.map((v, i) => (pad + i * stepX) + ',' + y(v)).join(' ');
+    out += '<polyline fill="none" stroke="' + colors[si % colors.length] + '" stroke-width="2" points="' + pts + '"/>';
+  });
+  out += '</svg>';
+  box.innerHTML = out;
+}
+
+function svgBar(values, labels, box, color) {
+  const w = 900, h = 150, pad = 24;
+  if (!values.length) { box.innerHTML = '<div class="muted">暂无数据</div>'; return; }
+  const max = Math.max(1, ...values);
+  const bw = (w - pad * 2) / values.length * 0.7;
+  const gap = (w - pad * 2) / values.length;
+  let out = '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">';
+  values.forEach((v, i) => {
+    const bh = (v / max) * (h - pad * 2);
+    out += '<rect x="' + (pad + i * gap) + '" y="' + (h - pad - bh) + '" width="' + bw +
+      '" height="' + bh + '" fill="' + color + '" rx="2"/>';
+  });
+  out += '</svg>';
+  box.innerHTML = out;
+}
+
+function matrix(cohorts, days, box) {
+  if (!cohorts.length) { box.innerHTML = '<div class="muted">还没有足够数据</div>'; return; }
+  const cols = Math.min(days, 7);
+  let html = '<table class="matrix"><tr><th>首次使用</th><th>人数</th>';
+  for (let i = 0; i <= cols; i++) html += '<th>D' + i + '</th>';
+  html += '</tr>';
+  cohorts.forEach(c => {
+    html += '<tr><td>' + c.day.slice(5) + '</td><td>' + c.size + '</td>';
+    for (let i = 0; i <= cols; i++) {
+      const v = c.rates[i];
+      if (v === null || v === undefined) { html += '<td>–</td>'; continue; }
+      const alpha = Math.min(0.85, 0.12 + v * 0.75);
+      html += '<td style="background:rgba(79,122,58,' + alpha.toFixed(2) + ');color:' +
+        (v > 0.45 ? '#fff' : 'var(--ink)') + '">' + (v * 100).toFixed(0) + '%</td>';
+    }
+    html += '</tr>';
+  });
+  html += '</table>';
+  box.innerHTML = html;
+}
+
+function funnel(steps, box) {
+  if (!steps.length) { box.innerHTML = '<div class="muted">暂无数据</div>'; return; }
+  const max = Math.max(1, steps[0].value);
+  box.innerHTML = steps.map((s, i) => {
+    const w = Math.round(s.value / max * 100);
+    const rate = i === 0 ? 100 : (steps[0].value ? s.value / steps[0].value * 100 : 0);
+    return '<div style="margin:7px 0"><div class="row" style="justify-content:space-between">' +
+      '<span>' + s.label + '</span><b>' + s.value + ' · ' + rate.toFixed(0) + '%</b></div>' +
+      '<div style="height:10px;background:var(--accent-light);border-radius:6px;overflow:hidden">' +
+      '<div style="height:10px;width:' + w + '%;background:var(--accent)"></div></div></div>';
+  }).join('');
+}
+
+function bars(rows, box, color) {
+  if (!rows.length) { box.innerHTML = '<div class="muted">暂无数据</div>'; return; }
+  const max = Math.max(...rows.map(r => r[1]));
+  box.innerHTML = rows.map(r => '<div style="margin:6px 0">' +
+    '<div class="row" style="justify-content:space-between"><span>' + (r[0] || '未知') + '</span><b>' + r[1] + '</b></div>' +
+    '<div style="height:8px;background:var(--accent-light);border-radius:6px;overflow:hidden">' +
+    '<div style="height:8px;width:' + Math.round(r[1] / max * 100) + '%;background:' + (color || 'var(--accent)') + '"></div></div></div>').join('');
+}
+
+
+/* ================= 宠物系统 · 副本监测 ================= */
+async function loadDungeon(D, cond) {
+  const days_ = D;
+  const rows = await hogql(`SELECT toDate(timestamp) AS day, properties.floor AS f, properties.pet AS pet,
+      properties.score AS s FROM events WHERE event='dungeon_finish'
+      AND timestamp >= now() - INTERVAL ${days_} DAY${cond}
+      ORDER BY timestamp DESC LIMIT 5000`);
+  const sub = await hogql(`SELECT count() AS c, count(DISTINCT distinct_id) AS u FROM events
+      WHERE event='dungeon_leaderboard_submit' AND timestamp >= now() - INTERVAL ${days_} DAY${cond}`);
+  const agg = await hogql(`SELECT count() AS c, count(DISTINCT distinct_id) AS u,
+      countIf(toDate(timestamp) = toDate(now())) AS today_c FROM events
+      WHERE event='dungeon_finish' AND timestamp >= now() - INTERVAL ${days_} DAY${cond}`);
+
+  if (!rows.length) {
+    ['dg-trend','dg-floor','dg-pet','dg-funnel'].forEach(id => {
+      $(id).innerHTML = '<div class="muted">还没有副本数据（1.49 之后才会有）</div>';
+    });
+    ['m-dg','m-dgu','m-dgf','m-dgb'].forEach(id => { $(id).textContent = '0'; });
+    return;
+  }
+
+  const dayMap = {}, petMap = {};
+  let sum = 0, top = 0, users = 0;
+  const today = new Date().toISOString().slice(0, 10);
+  let todayCount = 0;
+  const uToday = new Set();
+  const buckets = [0, 0, 0, 0, 0, 0];
+
+  rows.forEach(r => {
+    const day = d10(r[0]);
+    const f = parseInt(r[1], 10);
+    const floor = isNaN(f) ? 0 : f;
+    const pet = (r[2] || '未命名').slice(0, 16);
+    dayMap[day] = (dayMap[day] || 0) + 1;
+    petMap[pet] = (petMap[pet] || 0) + 1;
+    sum += floor;
+    if (floor > top) top = floor;
+    if (day === today) { todayCount++; }
+    const i = floor >= 30 ? 5 : floor >= 20 ? 4 : floor >= 15 ? 3 : floor >= 10 ? 2 : floor >= 5 ? 1 : 0;
+    buckets[i]++;
+  });
+  const totalC = agg[0] ? agg[0][0] : rows.length;
+  const totalU = agg[0] ? agg[0][1] : 0;
+  const todayC = agg[0] ? agg[0][2] : todayCount;
+
+  $('m-dg').textContent = String(todayC);
+  $('m-dgu').textContent = String(totalU);
+  $('m-dgf').textContent = (sum / rows.length).toFixed(1);
+  $('m-dgb').textContent = String(top);
+
+  const days = Object.keys(dayMap).sort();
+  svgBar(days.map(d => dayMap[d]), days, $('dg-trend'), '#7B1FA2');
+
+  bars([
+    ['1-4 层', buckets[0]], ['5-9 层', buckets[1]], ['10-14 层', buckets[2]],
+    ['15-19 层', buckets[3]], ['20-29 层', buckets[4]], ['30 层以上', buckets[5]]
+  ], $('dg-floor'), '#B388FF');
+
+  const pets = Object.entries(petMap).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  bars(pets, $('dg-pet'), '#4F7A3A');
+
+  const c = sub[0] ? sub[0][0] : 0;
+  const u = sub[0] ? sub[0][1] : 0;
+  $('dg-funnel').innerHTML =
+    '<table><tr><th>指标</th><th>值</th></tr>' +
+    '<tr><td>副本场次</td><td>' + rows.length + '</td></tr>' +
+    '<tr><td>排行提交次数</td><td>' + c + '</td></tr>' +
+    '<tr><td>提交 / 场次</td><td>' + (rows.length ? (c / rows.length * 100).toFixed(0) : '–') + '%</td></tr>' +
+    '<tr><td>提交人数</td><td>' + u + '</td></tr>' +
+    '<tr><td>平均分</td><td>' +
+      (rows.reduce((a, r) => a + (parseInt(r[3], 10) || 0), 0) / rows.length).toFixed(0) + '</td></tr></table>';
+}
+
+async function refresh() {
+  const { key, pid } = cfg();
+  if (!key || !pid) { $('err').textContent = '先填 API Key 和 Project ID'; return; }
+  $('err').textContent = '';
+  $('ts').textContent = '加载中…';
+  const D = days(), cond = ex() + pf();
+  try {
+    const [daily, newest, active, totals, fun, feats, featTrend, topics, ansDaily,
+      versions, brands, androids, latest, platforms, qids] = await Promise.all([
+      hogql(`SELECT toDate(timestamp) AS day, count(DISTINCT distinct_id) AS u FROM events
+        WHERE timestamp >= now() - INTERVAL ${D} DAY${cond} GROUP BY day ORDER BY day`),
+      hogql(`SELECT distinct_id, min(toDate(timestamp)) AS first_day FROM events
+        WHERE 1=1${cond} GROUP BY distinct_id`),
+      hogql(`SELECT toDate(timestamp) AS day, distinct_id FROM events
+        WHERE timestamp >= now() - INTERVAL ${D} DAY${cond} GROUP BY day, distinct_id`),
+      hogql(`SELECT count() AS c, count(DISTINCT distinct_id) AS u FROM events WHERE 1=1${cond}`),
+      hogql(`SELECT count(DISTINCT if(event='app_open', distinct_id, NULL)) AS opens,
+        count(DISTINCT if(event='answer', distinct_id, NULL)) AS answered,
+        count(DISTINCT if(event='day_complete', distinct_id, NULL)) AS done,
+        count(DISTINCT if(event='feature_open', distinct_id, NULL)) AS feature,
+        count(DISTINCT if(event='judge_result', distinct_id, NULL)) AS judged
+        FROM events WHERE timestamp >= now() - INTERVAL ${D} DAY${cond}`),
+      hogql(`SELECT properties.name AS name, count() AS c FROM events
+        WHERE event='feature_open' AND timestamp >= now() - INTERVAL ${D} DAY${cond}
+        GROUP BY name ORDER BY c DESC LIMIT 12`),
+      hogql(`SELECT toDate(timestamp) AS day, properties.name AS name, count() AS c FROM events
+        WHERE event='feature_open' AND timestamp >= now() - INTERVAL ${D} DAY${cond}
+        GROUP BY day, name ORDER BY day`),
+      hogql(`SELECT properties.topic AS topic, count() AS total, countIf(properties.ok) AS ok
+        FROM events WHERE event='answer' AND timestamp >= now() - INTERVAL ${D} DAY${cond}
+        GROUP BY topic ORDER BY total DESC`),
+      hogql(`SELECT toDate(timestamp) AS day, count() AS total, countIf(properties.ok) AS ok
+        FROM events WHERE event='answer' AND timestamp >= now() - INTERVAL ${D} DAY${cond}
+        GROUP BY day ORDER BY day`),
+      hogql(`SELECT properties.app_version AS v, count() AS c FROM events
+        WHERE timestamp >= now() - INTERVAL ${D} DAY${cond} GROUP BY v ORDER BY c DESC LIMIT 6`),
+      hogql(`SELECT properties.brand AS v, count() AS c FROM events
+        WHERE timestamp >= now() - INTERVAL ${D} DAY${cond} GROUP BY v ORDER BY c DESC LIMIT 6`),
+      hogql(`SELECT properties.android_version AS v, count() AS c FROM events
+        WHERE timestamp >= now() - INTERVAL ${D} DAY${cond} GROUP BY v ORDER BY c DESC LIMIT 6`),
+      hogql(`SELECT timestamp, event, distinct_id FROM events WHERE 1=1${cond}
+        ORDER BY timestamp DESC LIMIT 10`),
+      hogql(`SELECT coalesce(properties.platform, 'android') AS p, count() AS c FROM events
+        WHERE timestamp >= now() - INTERVAL ${D} DAY${cond} GROUP BY p ORDER BY c DESC`),
+      hogql(`SELECT properties.qid AS qid, count() AS total, countIf(properties.ok) AS ok
+        FROM events WHERE event='answer' AND timestamp >= now() - INTERVAL ${D} DAY${cond}
+        AND properties.qid IS NOT NULL GROUP BY qid ORDER BY total DESC LIMIT 60`)
+    ]);
+
+    const labels = daily.map(r => d10(r[0]));
+    const users = daily.map(r => r[1]);
+    const today = labels[labels.length - 1];
+
+    const firstMap = {};
+    newest.forEach(r => { firstMap[r[0]] = d10(r[1]); });
+    const newToday = Object.values(firstMap).filter(d => d === today).length;
+
+    const daySet = {};
+    active.forEach(r => { (daySet[r[1]] = daySet[r[1]] || new Set()).add(d10(r[0])); });
+
+    const cutoff = labels[0];
+    function retention(n) {
+      let base = 0, kept = 0;
+      Object.entries(firstMap).forEach(([u, fd]) => {
+        if (!cutoff || fd < cutoff) return;
+        base++;
+        const d = new Date(fd + 'T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() + n);
+        const target = d.toISOString().slice(0, 10);
+        if (daySet[u] && daySet[u].has(target)) kept++;
+      });
+      return base ? kept / base : null;
+    }
+
+    const wau = new Set(), mau = new Set();
+    Object.entries(daySet).forEach(([u, set]) => {
+      const ds = [...set].sort();
+      const last = ds[ds.length - 1];
+      const diff = (new Date(today) - new Date(last)) / 86400000;
+      if (diff <= 6) wau.add(u);
+      if (diff <= 29) mau.add(u);
+    });
+
+    $('m-dau').textContent = fmt(users[users.length - 1] ?? 0);
+    $('m-wau').textContent = fmt(wau.size);
+    $('m-mau').textContent = fmt(mau.size);
+    $('m-new').textContent = fmt(newToday);
+    $('m-d1').textContent = pct(retention(1));
+    $('m-d7').textContent = pct(retention(7));
+    $('m-users').textContent = fmt(Object.keys(firstMap).length);
+    $('m-events').textContent = fmt(totals[0] ? totals[0][0] : 0);
+
+    svgLine([{ values: users }], labels, $('chart-dau'), ['#4F7A3A']);
+    $('legend-dau').textContent = labels.length
+      ? labels[0] + ' → ' + labels[labels.length - 1] + '，峰值 ' + Math.max(...users)
+      : '';
+
+    // 留存矩阵
+    const cohorts = {};
+    Object.entries(firstMap).forEach(([u, fd]) => { (cohorts[fd] = cohorts[fd] || []).push(u); });
+    const cohortList = Object.keys(cohorts).sort().slice(-10).map(fd => {
+      const us = cohorts[fd];
+      const rates = [];
+      for (let i = 0; i <= Math.min(7, parseInt(D)); i++) {
+        const d = new Date(fd + 'T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() + i);
+        const target = d.toISOString().slice(0, 10);
+        if (target > today) { rates.push(null); continue; }
+        let kept = 0;
+        us.forEach(u => { if (daySet[u] && daySet[u].has(target)) kept++; });
+        rates.push(us.length ? kept / us.length : 0);
+      }
+      return { day: fd, size: us.length, rates };
+    });
+    matrix(cohortList, Math.min(7, parseInt(D)), $('matrix'));
+
+    // 漏斗
+    const f = fun[0] || [];
+    funnel([
+      { label: '打开 App', value: f[0] || 0 },
+      { label: '答过题', value: f[1] || 0 },
+      { label: '完成今日任务', value: f[2] || 0 },
+      { label: '用过某个功能', value: f[3] || 0 },
+      { label: '用过代码判题', value: f[4] || 0 }
+    ], $('funnel'));
+
+    bars(feats.map(r => [r[0], r[1]]), $('features'));
+
+    // 功能趋势：Top 5
+    const topNames = feats.slice(0, 5).map(r => r[0]);
+    const trendDays = [...new Set(featTrend.map(r => d10(r[0])))].sort();
+    const trendSeries = topNames.map(name => ({
+      values: trendDays.map(day => {
+        const hit = featTrend.find(r => d10(r[0]) === day && r[1] === name);
+        return hit ? hit[2] : 0;
+      })
+    }));
+    svgLine(trendSeries, trendDays, $('feature-trend'), ['#4F7A3A', '#B07A2A', '#A64B42', '#3E6B7A', '#6E5A86']);
+    $('feature-trend').insertAdjacentHTML('beforeend',
+      '<div class="muted">' + topNames.join(' · ') + '</div>');
+
+    // 专题正确率
+    $('topics').innerHTML = '<table><tr><th>专题</th><th>答题</th><th>正确率</th></tr>' +
+      topics.map(r => {
+        const total = r[1] || 0, ok = r[2] || 0;
+        const rate = total ? ok / total : 0;
+        return '<tr><td>' + (r[0] || '未知') + '</td><td>' + total + '</td><td>' +
+          pct(rate) + '</td></tr>';
+      }).join('') + '</table>';
+
+    // 答题趋势
+    const ansLabels = ansDaily.map(r => d10(r[0]));
+    svgLine([
+      { values: ansDaily.map(r => r[1]) },
+      { values: ansDaily.map(r => r[2]) }
+    ], ansLabels, $('answer-trend'), ['#3E6B7A', '#4A7A4E']);
+
+    // 错得最多的题
+    const wrong = qids.map(r => {
+      const total = r[1] || 0, ok = r[2] || 0;
+      return { qid: r[0], total, rate: total ? 1 - ok / total : 0 };
+    }).filter(x => x.total >= 3).sort((a, b) => b.rate - a.rate).slice(0, 8);
+    $('wrong').innerHTML = wrong.length
+      ? '<table><tr><th>题目</th><th>作答次数</th><th>错误率</th></tr>' +
+        wrong.map(w => '<tr><td>' + w.qid + '</td><td>' + w.total + '</td><td>' +
+          (w.rate * 100).toFixed(0) + '%</td></tr>').join('') + '</table>'
+      : '<div class="muted">还没有足够的答题数据</div>';
+
+    // 设备
+    $('devices').innerHTML =
+      '<div class="muted">平台</div>' + '<div id="dev0"></div>' +
+      '<div class="muted" style="margin-top:8px">App 版本</div>' + '<div id="dev1"></div>' +
+      '<div class="muted" style="margin-top:8px">品牌</div>' + '<div id="dev2"></div>' +
+      '<div class="muted" style="margin-top:8px">Android 版本</div>' + '<div id="dev3"></div>';
+    bars(platforms.map(r => [r[0], r[1]]), $('dev0'));
+    bars(versions.map(r => [r[0], r[1]]), $('dev1'));
+    bars(brands.map(r => [r[0], r[1]]), $('dev2'));
+    bars(androids.map(r => [r[0], r[1]]), $('dev3'));
+
+    // 学习强度
+    const answeredUsers = f[1] || 1;
+    const totalAnswers = ansDaily.reduce((a, r) => a + (r[1] || 0), 0);
+    const totalOk = ansDaily.reduce((a, r) => a + (r[2] || 0), 0);
+    $('intensity').innerHTML =
+      '<table><tr><th>指标</th><th>值</th></tr>' +
+      '<tr><td>人均答题</td><td>' + (totalAnswers / answeredUsers).toFixed(1) + ' 题</td></tr>' +
+      '<tr><td>整体正确率</td><td>' + (totalAnswers ? (totalOk / totalAnswers * 100).toFixed(1) : '–') + '%</td></tr>' +
+      '<tr><td>答过题的用户</td><td>' + answeredUsers + '</td></tr>' +
+      '<tr><td>完成过今日任务</td><td>' + (f[2] || 0) + '</td></tr>' +
+      '<tr><td>用过代码判题</td><td>' + (f[4] || 0) + '</td></tr></table>';
+
+    // 最近事件
+    $('latest').innerHTML = '<table><tr><th>时间</th><th>事件</th><th>用户</th></tr>' +
+      latest.map(r => '<tr><td>' + String(r[0]).replace('T', ' ').slice(5, 16) + '</td><td>' +
+        r[1] + '</td><td>' + String(r[2] || '').slice(0, 8) + '…</td></tr>').join('') + '</table>';
+
+    loadDungeon(D, cond).catch(e => {
+      ['dg-trend','dg-floor','dg-pet','dg-funnel'].forEach(id => {
+        const el = $(id); if (el) el.innerHTML = '<div class="muted">副本数据加载失败：' + e.message + '</div>';
+      });
+    });
+
+    lastData = { labels, users, cohorts: cohortList, topics, feats, ansDaily };
+    $('ts').textContent = '更新于 ' + new Date().toLocaleTimeString('zh-CN');
+  } catch (e) {
+    $('err').textContent = '加载失败：' + e.message;
+    $('ts').textContent = '加载失败';
+  }
+}
+
+function exportCsv() {
+  if (!lastData) { alert('先刷新一次'); return; }
+  let csv = 'date,active_users\n';
+  lastData.labels.forEach((d, i) => { csv += d + ',' + lastData.users[i] + '\n'; });
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pyrev-dau.csv';
+  a.click();
+}
+
+function setAuto(on) {
+  autoOn = on;
+  $('auto').textContent = '自动刷新：' + (on ? '开' : '关');
+  if (autoTimer) clearInterval(autoTimer);
+  if (on) autoTimer = setInterval(refresh, 60000);
+}
+
+$('save').onclick = saveCfg;
+$('reset').onclick = () => {
+  localStorage.removeItem(LS_KEY);
+  localStorage.removeItem(LS_PID);
+  location.reload();
+};
+$('refresh').onclick = refresh;
+$('auto').onclick = () => setAuto(!autoOn);
+$('excludeSim').onchange = refresh;
+$('range').onchange = refresh;
+$('platform').onchange = refresh;
+$('csv').onclick = exportCsv;
+loadCfg();
+if ($('key').value && $('pid').value) refresh();
+setAuto(true);
+</script>
+</body>
+</html>
