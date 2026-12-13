@@ -2,18 +2,17 @@
   "schema": 1,
   "updated": "2026-12-13",
   "latest": {
-    "versionCode": 151,
-    "versionName": "1.51",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.51.apk",
-    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.51.apk",
+    "versionCode": 152,
+    "versionName": "1.52",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.52.apk",
+    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.52.apk",
     "size": 11423577,
-    "sha256": "6b496b771c21aa6c8be436b285909e4dad9224d822b4a46b0f73d0ad3f41b50d",
+    "sha256": "43edc405bc8ba153c629ee686e1d9fde2925702f3d8623ff5a758644ec30e419",
     "force": false,
     "notes": [
-      "打开排行榜会自动补传一次成绩（2 小时内不重复），不用再手动点「上传我的成绩」",
-      "排行榜现在能看到同学的数据；副本榜由服务端每 5 分钟从真实对战记录生成",
-      "修复：1.50 里部分设备打开排行榜后一直只有自己一条",
-      "其余同 1.49：无限副本、自制宠物、语法装备、副本排行"
+      "排行榜文案改成「每天 6:00、22:00 各汇总一次」，与实际汇总节奏一致",
+      "副本榜显示宠物名字，不再是「同学」",
+      "剩余同 1.51：打开排行榜自动补传成绩"
     ]
   },
   "notices": [
@@ -29,8 +28,8 @@
       "id": "n20261213",
       "date": "2026-12-13",
       "level": "info",
-      "title": "1.51：排行榜自动更新",
-      "body": "打开排行榜会自动上传成绩，同学的数据都能看到了。副本榜每 5 分钟刷新。",
+      "title": "1.52：榜单每天 6:00 / 22:00 更新",
+      "body": "副本榜显示宠物名；普通榜打开就自动上传，每天 6:00 和 22:00 各汇总一次。",
       "until": "2027-06-30"
     }
   ]
