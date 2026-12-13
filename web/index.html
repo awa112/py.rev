@@ -2481,7 +2481,7 @@ function viewDungeonBoard() {
   const upd = (cached && cached.updated) || (DATA.leaderboard && DATA.leaderboard.updated) || '未同步';
   let h = backRow() + '<div class="between" style="margin-bottom:6px"><h1 class="page" style="margin:0">副本排行榜</h1>' +
     '<button class="chip" onclick="fetchDungeonBoard(true)">' + (dgBoardFetching ? '刷新中…' : '🔄 刷新榜单') + '</button></div>';
-  h += '<div class="hint" style="margin:0 0 10px">仅统计「全部专题」随机模式成绩 · ' + esc(dgBoardStatus || ('榜单时间：' + upd)) + '（全校每 5~15 分钟自动汇总一次，本机成绩实时上榜）</div>';
+  h += '<div class="hint" style="margin:0 0 10px">仅统计「全部专题」随机模式成绩 · ' + esc(dgBoardStatus || ('榜单时间：' + upd)) + '（全校每天 6:00 / 22:00 各汇总一次，本机成绩实时上榜）</div>';
   if (!list.length) {
     h += '<div class="card"><div class="hint">暂无上榜记录，去打一局「全部专题」无限副本即可上榜！</div>' +
       '<div class="btnrow"><button class="btn" onclick="dg=null;openSub(\'dungeon\')">去挑战</button></div></div>';
