@@ -12,31 +12,25 @@ jobs:
           POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, urllib.request, urllib.error
           KEY=os.environ["POSTHOG_KEY"]; PID="802498"
           API=f"https://us.posthog.com/api/projects/{PID}/query/"
-          def q(sql):
+          def q(label, sql):
               body=json.dumps({"query":{"kind":"HogQLQuery","query":sql}}).encode()
               r=urllib.request.Request(API,data=body,headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json"})
               try:
                   with urllib.request.urlopen(r,timeout=120) as f: d=json.load(f)
+                  print(label, "OK", (d.get("results") or [])[:5] if not d.get("error") else d["error"])
+              except urllib.error.HTTPError as e:
+                  print(label, "HTTP", e.code, e.read().decode()[:400])
               except Exception as e:
-                  return [["HTTPERR", str(e)]]
-              if d.get("error"): return [["ERR",d["error"]]]
-              return d.get("results") or []
+                  print(label, "EXC", repr(e)[:200])
           T="toDateTime('2026-12-13 08:30:00')"
-          print("=== T1 cutoff ok? ===", q(f"SELECT count() FROM events WHERE 1=1 AND timestamp >= {T}"))
-          print("=== T2 dashboard daily ===")
-          for row in q(f"SELECT toDate(timestamp) day, count(DISTINCT distinct_id) u FROM events WHERE timestamp >= now() - INTERVAL 30 DAY AND timestamp >= {T} GROUP BY day ORDER BY day"):
-              print(row)
-          print("=== T3 totals with cutoff ===", q(f"SELECT count() c, count(DISTINCT distinct_id) u FROM events WHERE 1=1 AND timestamp >= {T}"))
-          print("=== T4 platform today ===")
-          for row in q(f"SELECT coalesce(properties.platform,'?') p, count() c, count(DISTINCT distinct_id) u FROM events WHERE timestamp >= {T} GROUP BY p ORDER BY c DESC"):
-              print(row)
-          print("=== T5 simulated prop? ===")
-          for row in q("SELECT coalesce(properties.simulated,'<null>') s, count() c FROM events WHERE timestamp >= now() - INTERVAL 1 DAY GROUP BY s ORDER BY c DESC LIMIT 10"):
-              print(row)
-          print("=== T6 最近设备 ===")
-          for row in q(f"SELECT substring(distinct_id,1,10) d, coalesce(properties.platform,'?') p, count() c, max(timestamp) t FROM events WHERE timestamp >= {T} GROUP BY d,p ORDER BY t DESC LIMIT 15"):
-              print(row)
+          q("A 原样日统计", "SELECT toDate(timestamp) AS day, count(DISTINCT distinct_id) AS u FROM events WHERE timestamp >= now() - INTERVAL 30 DAY GROUP BY day ORDER BY day")
+          q("B 加cutoff", f"SELECT toDate(timestamp) AS day, count(DISTINCT distinct_id) AS u FROM events WHERE timestamp >= now() - INTERVAL 30 DAY AND timestamp >= {T} GROUP BY day ORDER BY day")
+          q("C 加simulated", "SELECT toDate(timestamp) AS day, count() AS c FROM events WHERE timestamp >= now() - INTERVAL 30 DAY AND coalesce(properties.simulated, false) = false GROUP BY day ORDER BY day")
+          q("D 同B无alias", f"SELECT count() FROM events WHERE timestamp >= now() - INTERVAL 30 DAY AND timestamp >= {T}")
+          q("E 字符串比较", f"SELECT count() FROM events WHERE timestamp >= now() - INTERVAL 30 DAY AND timestamp >= toDateTime({T!r})")
+          q("F interval格式", f"SELECT count() FROM events WHERE timestamp >= {T}")
+          q("G simulated属性", "SELECT coalesce(properties.simulated,'none') AS s, count() AS c FROM events GROUP BY s ORDER BY c DESC LIMIT 5")
           PY
