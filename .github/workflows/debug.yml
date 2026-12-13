@@ -1,0 +1,39 @@
+name: debug-posthog
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - name: query
+        env:
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          KEY=os.environ["POSTHOG_KEY"]; PID="802498"
+          API=f"https://us.posthog.com/api/projects/{PID}/query/"
+          def q(sql):
+              body=json.dumps({"query":{"kind":"HogQLQuery","query":sql}}).encode()
+              r=urllib.request.Request(API,data=body,headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json"})
+              with urllib.request.urlopen(r,timeout=120) as f: d=json.load(f)
+              if d.get("error"): return [["ERR",d["error"]]]
+              return d.get("results") or []
+          print("=== 每天事件量（按 platform）===")
+          for row in q("SELECT toDate(timestamp) d, coalesce(properties.platform,'?') p, count() c, count(DISTINCT distinct_id) u FROM events WHERE timestamp >= now() - INTERVAL 14 DAY GROUP BY d,p ORDER BY d DESC LIMIT 60"):
+              print(row)
+          print("=== 版本分布 ===")
+          for row in q("SELECT properties.app_version v, count() c, count(DISTINCT distinct_id) u FROM events WHERE timestamp >= now() - INTERVAL 14 DAY GROUP BY v ORDER BY c DESC LIMIT 10"):
+              print(row)
+          print("=== 设备数（近14天）===")
+          for row in q("SELECT count(DISTINCT distinct_id) FROM events WHERE timestamp >= now() - INTERVAL 14 DAY"):
+              print(row)
+          print("=== 今日（按 UTC 日）事件 ===")
+          for row in q("SELECT event, count() c, count(DISTINCT distinct_id) u FROM events WHERE timestamp >= now() - INTERVAL 12 HOUR GROUP BY event ORDER BY c DESC LIMIT 15"):
+              print(row)
+          print("=== 最近 12 条 ===")
+          for row in q("SELECT timestamp, event, substring(distinct_id,1,8), properties.platform FROM events ORDER BY timestamp DESC LIMIT 12"):
+              print(row)
+          PY
