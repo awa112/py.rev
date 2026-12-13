@@ -2,20 +2,18 @@
   "schema": 1,
   "updated": "2026-12-13",
   "latest": {
-    "versionCode": 150,
-    "versionName": "1.50",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.50.apk",
-    "urlAlt": "https://github.com/awa112/py.rev/releases/download/v1.50/Py.Rev.apk",
+    "versionCode": 151,
+    "versionName": "1.51",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.51.apk",
+    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.51.apk",
     "size": 11423577,
-    "sha256": "34f6f3ae4bd48b2b83ffc53e27a44c1a6e39d53a10c1d2b17f15ee104e759839",
+    "sha256": "6b496b771c21aa6c8be436b285909e4dad9224d822b4a46b0f73d0ad3f41b50d",
     "force": false,
     "notes": [
-      "无限副本：答题爬塔，每 3 层开秘境宝箱、每 5 层打 BOSS",
-      "宠物系统：画板自己画（6 色 / 三档笔 / 撤销清空），也能相册导入",
-      "语法装备：白绿蓝紫金五阶，武器护甲饰品三槽",
-      "副本排行：分数 / 最高层 / 最快用时",
-      "修复：宠物工坊「导入图片」点了没反应",
-      "官网与下载页改版：宠物系统并进下载页，地址简化为 /download/ 与 /pets/"
+      "打开排行榜会自动补传一次成绩（2 小时内不重复），不用再手动点「上传我的成绩」",
+      "排行榜现在能看到同学的数据；副本榜由服务端每 5 分钟从真实对战记录生成",
+      "修复：1.50 里部分设备打开排行榜后一直只有自己一条",
+      "其余同 1.49：无限副本、自制宠物、语法装备、副本排行"
     ]
   },
   "notices": [
@@ -31,8 +29,8 @@
       "id": "n20261213",
       "date": "2026-12-13",
       "level": "info",
-      "title": "1.49：无限副本 + 自制宠物",
-      "body": "做题能打怪了：宠物自己画，装备打怪掉，宝箱三选一。",
+      "title": "1.51：排行榜自动更新",
+      "body": "打开排行榜会自动上传成绩，同学的数据都能看到了。副本榜每 5 分钟刷新。",
       "until": "2027-06-30"
     }
   ]
