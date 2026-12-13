@@ -71,10 +71,34 @@ jobs:
                   "g": guest or "",
               })
           entries.sort(key=lambda e: (-e["s"], -e["d"], -e["st"]))
+          dg_rows = q("""
+              SELECT properties.nick, properties.floor, properties.time_sec,
+                     properties.guest, max(timestamp) AS t
+              FROM events
+              WHERE event = 'dungeon_leaderboard_submit'
+                AND timestamp >= toDateTime('2026-12-13 08:30:00')
+              GROUP BY properties.nick, properties.floor, properties.time_sec, properties.guest
+              ORDER BY max(timestamp) DESC
+              LIMIT 2000
+          """)
+          best = {}
+          for nick, floor, tsec, guest, _ in dg_rows:
+              if (nick or "").startswith("测试号"):
+                  continue
+              key = guest or (nick or "游客")
+              f = int(floor or 0)
+              tt = float(tsec or 9999)
+              cur = best.get(key)
+              if cur is None or f > cur["f"] or (f == cur["f"] and tt < cur["t"]):
+                  best[key] = {"n": (nick or "同学")[:12], "f": f,
+                               "t": round(tt, 1), "g": guest or ""}
+          dungeon_entries = sorted(best.values(), key=lambda e: (-e["f"], e["t"]))[:100]
+
           payload = {
               "updated": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
               "count": len(entries),
               "entries": entries[:100],
+              "dungeon_entries": dungeon_entries,
           }
           with open("leaderboard.json", "w", encoding="utf-8") as f:
               json.dump(payload, f, ensure_ascii=False, indent=1)
