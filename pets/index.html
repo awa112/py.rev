@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E1410">
+<title>宠物系统 · Py.Rev 无限副本</title>
+<meta name="description" content="Py.Rev 宠物系统：21 只怪物图鉴、在线画板、五阶装备。答题爬塔，宠物替你出战。">
+<style>
+html,body{margin:0;background:#0E1410;color:#EDF5E8;
+font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:50;background:rgba(14,20,16,.8);backdrop-filter:blur(12px);
+border-bottom:1px solid #2A3B30}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;text-decoration:none}
+.brand i{width:20px;height:20px;border-radius:7px;background:linear-gradient(135deg,#8CE06A,#2E7D32);display:block}
+.top nav{display:flex;gap:4px;font-size:13px}
+.top nav a{text-decoration:none;color:#9BAE95;padding:7px 10px;border-radius:999px}
+.top nav a:hover{color:#EDF5E8;background:#1C2A22}
+.top nav a.cta{background:#8CE06A;color:#10240C;font-weight:800}
+.kicker{display:inline-block;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:#8CE06A}
+.sec{font-size:clamp(24px,4.6vw,34px);margin:8px 0 8px;letter-spacing:-.5px}
+.sec-sub{color:#9BAE95;font-size:14px;line-height:1.75;max-width:660px;margin:0 0 4px}
+.rv{opacity:1}
+.pets{background:transparent!important;box-shadow:none!important;padding:0!important}
+/* ===== 宠物系统（首页内嵌，独立深色面板） ===== */
+.pets{background:#0E1410;border-radius:26px;padding:26px 20px 30px;color:#EDF5E8;
+  box-shadow:0 24px 60px rgba(46,35,18,.22);margin-top:6px}
+.pets-head h3{margin:0 0 4px;font-size:19px;letter-spacing:-.3px;color:#EDF5E8}
+.pets-head p{margin:0 0 14px;font-size:12.5px;color:#9BAE95;line-height:1.7}
+.pets .arena{display:grid;grid-template-columns:1fr 64px 1fr;gap:10px;align-items:center;
+  background:linear-gradient(180deg,#16201A,#121B16);border:1px solid #2A3B30;border-radius:20px;padding:16px 12px;position:relative;overflow:hidden}
+.pets .arena.shake{animation:pwShake .42s ease}
+@keyframes pwShake{0%,100%{transform:translate(0)}20%{transform:translate(-5px,2px)}45%{transform:translate(5px,-2px)}70%{transform:translate(-3px,-1px)}}
+.pets .fighter{text-align:center;position:relative}
+.pets .fighter .art{height:126px;display:flex;align-items:center;justify-content:center}
+.pets .fighter .art svg{width:118px;height:118px;overflow:visible}
+.pets .fighter b{display:block;font-size:13px;margin-top:2px;color:#EDF5E8}
+.pets .fighter .hp{height:9px;border-radius:6px;background:#0B120E;border:1px solid #2A3B30;margin:9px 4px 4px;overflow:hidden}
+.pets .fighter .hp i{display:block;height:100%;width:100%;transition:width .32s ease;background:linear-gradient(90deg,#4F7A3A,#8CE06A)}
+.pets .fighter .hp.mob i{background:linear-gradient(90deg,#8E3B36,#EF5350)}
+.pets .fighter .num{font-size:11px;color:#9BAE95;font-variant-numeric:tabular-nums}
+.pets .vs{text-align:center;font-weight:900;color:#9BAE95;letter-spacing:2px}
+.pets .pop{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-weight:900;font-size:22px;
+  pointer-events:none;animation:pwPop 1s ease-out forwards;text-shadow:0 3px 10px rgba(0,0,0,.6)}
+.pets .pop.dmg{color:#EF5350}.pets .pop.crit{color:#F5C542;font-size:28px}
+@keyframes pwPop{0%{opacity:1;transform:translate(-50%,0) scale(.8)}30%{opacity:1;transform:translate(-50%,-22px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-52px) scale(.95)}}
+.pets .arena-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.pets .mini{padding:9px 15px;border-radius:12px;border:1px solid #2A3B30;background:#1C2A22;
+  color:#EDF5E8;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.pets .mini:active{transform:scale(.97)}
+.pets .mini.on{background:#8CE06A;color:#10240C;border-color:transparent}
+.pets .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.pets .mob-card{background:#16201A;border:1px solid #2A3B30;border-radius:16px;padding:12px 8px;text-align:center;
+  position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
+.pets .mob-card:hover{transform:translateY(-3px);border-color:var(--c)}
+.pets .mob-card .mob-art{height:84px;display:flex;align-items:center;justify-content:center}
+.pets .mob-card .mob-art svg{width:76px;height:76px;overflow:visible}
+.pets .mob-card b{display:block;font-size:12px;margin-top:2px;color:#EDF5E8}
+.pets .mob-card .tag{display:block;font-size:10px;color:#9BAE95;margin-top:3px}
+.pets .mob-card .topic{display:inline-block;margin-top:5px;font-size:9px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.06);color:#9BAE95}
+.pets .mob-card.boss{border-color:rgba(245,197,66,.42);background:linear-gradient(180deg,#16201A,rgba(245,197,66,.06))}
+.pets .mob-card.boss b{color:#F5C542}
+.pets .studio{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+@media(max-width:640px){.pets .studio{grid-template-columns:1fr}}
+.pets .pad-box{background:#16201A;border:1px solid #2A3B30;border-radius:20px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:11px}
+.pets canvas#pw-pad{width:256px;height:256px;max-width:100%;border-radius:16px;background:#FFFDF8;touch-action:none;cursor:crosshair;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.pets .swatches{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pets .sw{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .12s}
+.pets .sw.on{border-color:#fff;transform:scale(1.14)}
+.pets .sizes{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.pets .side{display:flex;flex-direction:column;gap:9px}
+.pets .side-hint{font-size:12px;color:#9BAE95;line-height:1.8;margin:0}
+.pets .b2{padding:11px 14px;border-radius:12px;border:1px solid #2A3B30;background:#1C2A22;color:#EDF5E8;
+  font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
+.pets .b2.primary{background:#8CE06A;color:#10240C;border-color:transparent}
+.pets .b2:active{transform:scale(.98)}
+.pets .rare-list{display:grid;gap:8px}
+.pets .rare{display:flex;align-items:center;gap:10px;background:#16201A;border:1px solid #2A3B30;
+  border-left-width:4px;border-radius:12px;padding:10px 13px}
+.pets .rare b{font-size:13px;color:#EDF5E8}
+.pets .rare span{font-size:11px;color:#9BAE95;margin-left:auto}
+.pets .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.pets .chip{font-size:11px;padding:6px 10px;border-radius:999px;background:#1C2A22;border:1px solid #2A3B30;color:#9BAE95}
+/* 怪物 SVG 动画（与 App 内一致） */
+.mob-body-svg{width:88px;height:88px;margin:0 auto;display:block;overflow:visible}
+.mob-breathe{transform-origin:64px 96px;animation:mobBreathe 2.1s ease-in-out infinite}
+.mob-wing-l{transform-origin:42px 58px;animation:wingL .7s ease-in-out infinite alternate}
+.mob-wing-r{transform-origin:86px 58px;animation:wingR .7s ease-in-out infinite alternate}
+.mob-arm-l{transform-origin:34px 66px;animation:armSwing 1.3s ease-in-out infinite alternate}
+.mob-arm-r{transform-origin:94px 66px;animation:armSwing 1.3s ease-in-out infinite alternate-reverse}
+.mob-eye-glow{animation:eyePulse 1.5s ease-in-out infinite}
+.mob-float-rune{animation:runeBob 1.8s ease-in-out infinite}
+@keyframes mobBreathe{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(1.06) scaleX(.96) translateY(-3px)}}
+@keyframes wingL{0%{transform:rotate(-14deg)}100%{transform:rotate(18deg)}}
+@keyframes wingR{0%{transform:rotate(14deg)}100%{transform:rotate(-18deg)}}
+@keyframes armSwing{0%{transform:rotate(-12deg)}100%{transform:rotate(16deg)}}
+@keyframes eyePulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes runeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="../"><i></i>Py.Rev <span style="color:#9BAE95;font-weight:600;font-size:11px">/ 宠物系统</span></a>
+  <nav>
+    <a href="../">首页</a>
+    <a href="../download/">下载</a>
+    <a href="../web/">网页版</a>
+    <a class="cta" href="../download/">下载 APK</a>
+  </nav>
+</div></div>
+
+<!-- ================= 宠物系统（首页内嵌） ================= -->
+<section id="pets" style="padding:70px 0 10px">
+  <div class="wrap">
+    <span class="kicker rv">Dungeon · Pets</span>
+    <h2 class="sec rv">宠物系统</h2>
+    <p class="sec-sub rv">做题打到装备，宠物替你出战。宠物是你自己画的，装备是答题打出来的——下面这块能直接玩。</p>
+
+    <div class="pets rv">
+      <div class="pets-head">
+        <h3>战斗长这样</h3>
+        <p>点「攻击」试一下：伤害飘字、暴击、受击抖动都在。</p>
+      </div>
+      <div class="arena" id="pw-arena">
+        <div class="fighter" id="pw-pf">
+          <div class="art" id="pw-petArt"></div>
+          <b id="pw-petName">Python 小蛇</b>
+          <div class="hp"><i id="pw-petHp" style="width:100%"></i></div>
+          <div class="num" id="pw-petHpNum">100 / 100</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="fighter" id="pw-mf">
+          <div class="art" id="pw-mobArt"></div>
+          <b id="pw-mobName">SyntaxError 粘液怪</b>
+          <div class="hp mob"><i id="pw-mobHp" style="width:100%"></i></div>
+          <div class="num" id="pw-mobHpNum">120 / 120</div>
+        </div>
+      </div>
+      <div class="arena-bar">
+        <button class="mini on" id="pw-hit" type="button">攻击</button>
+        <button class="mini" id="pw-crit" type="button">来一发暴击</button>
+        <button class="mini" id="pw-next" type="button">换一只</button>
+      </div>
+
+      <div class="pets-head" style="margin-top:34px">
+        <h3>怪物图鉴 · 12 只杂兵</h3>
+        <p>每只怪物对应一类 Python 报错，出题方向也跟着它走。</p>
+      </div>
+      <div class="grid">
+      <div class="mob-card" style="--c:#43A047;--d:0ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="108" rx="36" ry="7" fill="rgba(0,0,0,.12)"/><path d="M22 102 Q18 46 64 38 Q110 46 106 102 Q84 110 64 104 Q44 110 22 102 Z" fill="#43A047"/><g class="mob-arm-l"><path d="M24 80 Q10 70 16 58" stroke="#43A047" stroke-width="8" stroke-linecap="round" fill="none"/></g><g class="mob-arm-r"><path d="M104 80 Q118 70 112 58" stroke="#43A047" stroke-width="8" stroke-linecap="round" fill="none"/></g><circle cx="48" cy="68" r="8" fill="#fff"/><circle cx="80" cy="68" r="8" fill="#fff"/><circle class="mob-eye-glow" cx="50" cy="68" r="4" fill="#111"/><circle class="mob-eye-glow" cx="78" cy="68" r="4" fill="#111"/><text x="64" y="92" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">;</text></g></svg></div>
+        <b>SyntaxError 粘液怪</b>
+        <span class="tag">语法缺冒号</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#FB8C00;--d:40ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="30" ry="6" fill="rgba(0,0,0,.12)"/><g class="mob-arm-l"><path d="M36 72 L16 60 L20 44" stroke="#FB8C00" stroke-width="8" stroke-linecap="round" fill="none"/><polygon points="14,32 28,46 16,50" fill="#90A4AE"/></g><g class="mob-arm-r"><path d="M92 72 L112 82" stroke="#FB8C00" stroke-width="8" stroke-linecap="round" fill="none"/></g><rect x="44" y="88" width="12" height="22" rx="5" fill="#FB8C00"/><rect x="72" y="88" width="12" height="22" rx="5" fill="#FB8C00"/><polygon points="22,40 42,50 36,30" fill="#FB8C00"/><polygon points="106,40 86,50 92,30" fill="#FB8C00"/><rect x="36" y="38" width="56" height="54" rx="18" fill="#FB8C00"/><circle class="mob-eye-glow" cx="50" cy="58" r="5" fill="#FFE082"/><circle class="mob-eye-glow" cx="78" cy="58" r="5" fill="#FFE082"/><text x="64" y="82" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">[-1]</text></g></svg></div>
+        <b>IndexError 越界哥布林</b>
+        <span class="tag">下标越界刀</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#8E24AA;--d:80ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><g class="mob-wing-l"><path d="M44 58 Q14 26 8 64 Q26 68 44 76 Z" fill="#8E24AA"/></g><g class="mob-wing-r"><path d="M84 58 Q114 26 120 64 Q102 68 84 76 Z" fill="#8E24AA"/></g><ellipse cx="64" cy="68" rx="22" ry="26" fill="#8E24AA"/><polygon points="48,46 53,28 60,46" fill="#8E24AA"/><polygon points="68,46 75,28 80,46" fill="#8E24AA"/><circle class="mob-eye-glow" cx="55" cy="62" r="5" fill="#FFEB3B"/><circle class="mob-eye-glow" cx="73" cy="62" r="5" fill="#FFEB3B"/><polygon points="56,76 60,86 64,76" fill="#fff"/><polygon points="64,76 68,86 72,76" fill="#fff"/></g></svg></div>
+        <b>TypeError 吸血夜蝠</b>
+        <span class="tag">str+int 撕咬</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#D81B60;--d:120ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="110" rx="36" ry="6" fill="rgba(0,0,0,.14)"/><g class="mob-arm-l"><path d="M26 78 Q8 90 16 104" stroke="#D81B60" stroke-width="7" stroke-linecap="round" fill="none"/></g><g class="mob-arm-r"><path d="M102 78 Q120 90 112 104" stroke="#D81B60" stroke-width="7" stroke-linecap="round" fill="none"/></g><rect x="26" y="42" width="76" height="62" rx="12" fill="#5D4037" stroke="#D81B60" stroke-width="4"/><rect x="26" y="64" width="76" height="16" fill="#111"/><polygon points="34,64 42,76 50,64" fill="#fff"/><polygon points="56,64 64,76 72,64" fill="#fff"/><polygon points="78,64 86,76 94,64" fill="#fff"/><circle class="mob-eye-glow" cx="48" cy="53" r="5" fill="#FF5252"/><circle class="mob-eye-glow" cx="80" cy="53" r="5" fill="#FF5252"/></g></svg></div>
+        <b>KeyError 噬人宝箱</b>
+        <span class="tag">查无此键陷阱</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#E53935;--d:160ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="30" ry="6" fill="rgba(0,0,0,.14)"/><path d="M64 38 Q78 20 92 26" stroke="#FFB300" stroke-width="5" fill="none"/><circle class="mob-eye-glow" cx="94" cy="26" r="8" fill="#FFEB3B"/><rect x="44" y="96" width="12" height="14" rx="4" fill="#37474F"/><rect x="72" y="96" width="12" height="14" rx="4" fill="#37474F"/><circle cx="64" cy="70" r="32" fill="#263238" stroke="#E53935" stroke-width="4"/><text x="64" y="78" font-size="22" font-weight="bold" fill="#FF5252" text-anchor="middle">/0</text></g></svg></div>
+        <b>ZeroDivision 裂变弹</b>
+        <span class="tag">除零倒计时</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#37474F;--d:200ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><g class="mob-arm-l"><path d="M40 70 L14 54 L8 76 M40 78 L12 78 L10 98 M44 86 L20 98 L18 112" stroke="#37474F" stroke-width="5" fill="none" stroke-linecap="round"/></g><g class="mob-arm-r"><path d="M88 70 L114 54 L120 76 M88 78 L116 78 L118 98 M84 86 L108 98 L110 112" stroke="#37474F" stroke-width="5" fill="none" stroke-linecap="round"/></g><circle cx="64" cy="74" r="24" fill="#37474F"/><circle cx="64" cy="52" r="14" fill="#37474F"/><circle class="mob-eye-glow" cx="57" cy="50" r="4" fill="#FF5252"/><circle class="mob-eye-glow" cx="71" cy="50" r="4" fill="#FF5252"/><circle cx="51" cy="56" r="2.5" fill="#FFEB3B"/><circle cx="77" cy="56" r="2.5" fill="#FFEB3B"/></g></svg></div>
+        <b>ImportError 依赖蜘蛛</b>
+        <span class="tag">找不到模块</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#00897B;--d:240ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="110" rx="34" ry="6" fill="rgba(0,0,0,.12)"/><path d="M36 104 Q94 104 86 84 Q42 78 52 56 Q62 36 82 40" stroke="#00897B" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="82" cy="40" r="14" fill="#00897B"/><path d="M94 44 L106 40 M94 44 L105 50" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/><circle class="mob-eye-glow" cx="84" cy="36" r="4" fill="#FFEB3B"/></g></svg></div>
+        <b>Indentation 缩进蟒</b>
+        <span class="tag">空格Tab混咬</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#5C6BC0;--d:280ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><g class="mob-float-rune"><path d="M32 96 Q28 42 64 28 Q100 42 96 96 L84 84 L72 98 L64 84 L56 98 L44 84 Z" fill="#5C6BC0" opacity=".9"/></g><g class="mob-arm-l"><path d="M34 62 Q14 54 18 42" stroke="#5C6BC0" stroke-width="8" fill="none" stroke-linecap="round"/></g><g class="mob-arm-r"><path d="M94 62 Q114 54 110 42" stroke="#5C6BC0" stroke-width="8" fill="none" stroke-linecap="round"/></g><circle class="mob-eye-glow" cx="52" cy="56" r="6" fill="#00E5FF"/><circle class="mob-eye-glow" cx="76" cy="56" r="6" fill="#00E5FF"/><text x="64" y="78" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">None</text></g></svg></div>
+        <b>NameError 未定义幽灵</b>
+        <span class="tag">变量凭空消失</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#E64A19;--d:320ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><g class="mob-arm-l"><path d="M36 72 L16 54" stroke="#E64A19" stroke-width="7" stroke-linecap="round"/><circle cx="16" cy="46" r="12" fill="#E64A19"/><polygon points="16,46 6,34 16,38" fill="#FFFDF8"/></g><g class="mob-arm-r"><path d="M92 72 L112 54" stroke="#E64A19" stroke-width="7" stroke-linecap="round"/><circle cx="112" cy="46" r="12" fill="#E64A19"/><polygon points="112,46 122,34 112,38" fill="#FFFDF8"/></g><ellipse cx="64" cy="78" rx="30" ry="20" fill="#E64A19"/><path d="M40 94 L30 108 M52 96 L46 110 M76 96 L82 110 M88 94 L98 108" stroke="#E64A19" stroke-width="5" stroke-linecap="round"/><circle class="mob-eye-glow" cx="52" cy="60" r="5" fill="#fff"/><circle class="mob-eye-glow" cx="76" cy="60" r="5" fill="#fff"/><circle cx="52" cy="60" r="2.5" fill="#111"/><circle cx="76" cy="60" r="2.5" fill="#111"/></g></svg></div>
+        <b>Deadlock 死锁巨蟹</b>
+        <span class="tag">双钳卡死</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#8D6E63;--d:360ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><g class="mob-arm-l"><path d="M44 82 Q24 98 18 110 M52 86 Q38 102 36 114" stroke="#8D6E63" stroke-width="8" fill="none" stroke-linecap="round"/></g><g class="mob-arm-r"><path d="M84 82 Q104 98 110 110 M76 86 Q90 102 92 114" stroke="#8D6E63" stroke-width="8" fill="none" stroke-linecap="round"/></g><circle cx="64" cy="58" r="28" fill="#8D6E63"/><circle class="mob-eye-glow" cx="52" cy="56" r="6" fill="#FFEB3B"/><circle class="mob-eye-glow" cx="76" cy="56" r="6" fill="#FFEB3B"/><text x="64" y="76" font-size="13" font-weight="bold" fill="#fff" text-anchor="middle">GIL</text></g></svg></div>
+        <b>GIL 多线程章鱼</b>
+        <span class="tag">八手抢锁</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#558B2F;--d:400ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="28" ry="6" fill="rgba(0,0,0,.12)"/><g class="mob-arm-l"><path d="M44 72 L24 72 L24 50" stroke="#558B2F" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mob-arm-r"><path d="M84 66 L104 66 L104 44" stroke="#558B2F" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g><rect x="46" y="30" width="36" height="78" rx="18" fill="#558B2F"/><circle class="mob-eye-glow" cx="56" cy="54" r="4" fill="#FF5252"/><circle class="mob-eye-glow" cx="72" cy="54" r="4" fill="#FF5252"/><path d="M54 68 L60 64 L64 68 L68 64 L74 68" stroke="#fff" stroke-width="3" fill="none"/></g></svg></div>
+        <b>ValueError 毒刺仙人掌</b>
+        <span class="tag">强转类型扎手</span>
+        
+      </div>
+      <div class="mob-card" style="--c:#455A64;--d:440ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><g class="mob-arm-l"><path d="M36 86 L18 72" stroke="#CFD8DC" stroke-width="7" stroke-linecap="round"/></g><g class="mob-arm-r"><path d="M92 86 L110 72" stroke="#CFD8DC" stroke-width="7" stroke-linecap="round"/></g><circle cx="64" cy="56" r="28" fill="#ECEFF1" stroke="#455A64" stroke-width="3"/><rect x="48" y="76" width="32" height="18" rx="4" fill="#ECEFF1" stroke="#455A64" stroke-width="2"/><circle class="mob-eye-glow" cx="53" cy="56" r="7" fill="#111"/><circle class="mob-eye-glow" cx="75" cy="56" r="7" fill="#111"/><circle cx="53" cy="56" r="3" fill="#FF1744"/><circle cx="75" cy="56" r="3" fill="#FF1744"/></g></svg></div>
+        <b>MemoryError 溢出骷髅</b>
+        <span class="tag">内存吃光</span>
+        
+      </div>
+      </div>
+
+      <div class="pets-head" style="margin-top:30px">
+        <h3>九大 BOSS · 一人守一个专题</h3>
+        <p>每 5 层出来一个，机制各不相同，打赢掉紫装起步。</p>
+      </div>
+      <div class="grid">
+      <div class="mob-card boss" style="--c:#3949AB;--d:0ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.15)"/><g class="mob-arm-l"><rect x="12" y="54" width="16" height="34" rx="7" fill="#3949AB"/></g><g class="mob-arm-r"><rect x="100" y="54" width="16" height="34" rx="7" fill="#3949AB"/></g><rect x="42" y="92" width="14" height="18" rx="5" fill="#3949AB"/><rect x="72" y="92" width="14" height="18" rx="5" fill="#3949AB"/><polygon points="64,22 98,42 90,98 38,98 30,42" fill="#3949AB"/><rect x="40" y="48" width="48" height="14" rx="6" fill="#111"/><rect class="mob-eye-glow" x="45" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><rect class="mob-eye-glow" x="68" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><text x="64" y="84" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">ERR</text></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>解释器哨兵</b>
+        <span class="tag">字节码护甲</span>
+        <span class="topic">计算机基础和 Python 简介</span>
+      </div>
+      <div class="mob-card boss" style="--c:#00897B;--d:40ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.15)"/><g class="mob-arm-l"><rect x="12" y="54" width="16" height="34" rx="7" fill="#00897B"/></g><g class="mob-arm-r"><rect x="100" y="54" width="16" height="34" rx="7" fill="#00897B"/></g><rect x="42" y="92" width="14" height="18" rx="5" fill="#00897B"/><rect x="72" y="92" width="14" height="18" rx="5" fill="#00897B"/><polygon points="64,22 98,42 90,98 38,98 30,42" fill="#00897B"/><rect x="40" y="48" width="48" height="14" rx="6" fill="#111"/><rect class="mob-eye-glow" x="45" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><rect class="mob-eye-glow" x="68" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><text x="64" y="84" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">TAB</text></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>缩进魔偶</b>
+        <span class="tag">Tab/空格混用重击</span>
+        <span class="topic">编写简单的程序</span>
+      </div>
+      <div class="mob-card boss" style="--c:#C2185B;--d:80ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="38" ry="7" fill="rgba(0,0,0,.16)"/><g class="mob-arm-l"><path d="M44 96 Q20 64 30 38" stroke="#C2185B" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="30" cy="38" r="12" fill="#C2185B"/><circle class="mob-eye-glow" cx="30" cy="38" r="4" fill="#FFEB3B"/></g><g class="mob-arm-r"><path d="M84 96 Q108 64 98 38" stroke="#C2185B" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="98" cy="38" r="12" fill="#C2185B"/><circle class="mob-eye-glow" cx="98" cy="38" r="4" fill="#FFEB3B"/></g><path d="M64 102 L64 32" stroke="#C2185B" stroke-width="16" fill="none" stroke-linecap="round"/><circle cx="64" cy="32" r="15" fill="#C2185B"/><circle class="mob-eye-glow" cx="64" cy="32" r="5" fill="#FFEB3B"/><ellipse cx="64" cy="96" rx="26" ry="14" fill="#C2185B"/></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>死循环九头蛇</b>
+        <span class="tag">无限头颅再生</span>
+        <span class="topic">程序流程控制</span>
+      </div>
+      <div class="mob-card boss" style="--c:#5E35B1;--d:120ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.15)"/><g class="mob-arm-l"><rect x="12" y="54" width="16" height="34" rx="7" fill="#5E35B1"/></g><g class="mob-arm-r"><rect x="100" y="54" width="16" height="34" rx="7" fill="#5E35B1"/></g><rect x="42" y="92" width="14" height="18" rx="5" fill="#5E35B1"/><rect x="72" y="92" width="14" height="18" rx="5" fill="#5E35B1"/><polygon points="64,22 98,42 90,98 38,98 30,42" fill="#5E35B1"/><rect x="40" y="48" width="48" height="14" rx="6" fill="#111"/><rect class="mob-eye-glow" x="45" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><rect class="mob-eye-glow" x="68" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><text x="64" y="84" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">ERR</text></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>浅拷贝镜像怪</b>
+        <span class="tag">答错触发别名反伤</span>
+        <span class="topic">列表与元组</span>
+      </div>
+      <div class="mob-card boss" style="--c:#EF6C00;--d:160ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.15)"/><g class="mob-arm-l"><rect x="12" y="54" width="16" height="34" rx="7" fill="#EF6C00"/></g><g class="mob-arm-r"><rect x="100" y="54" width="16" height="34" rx="7" fill="#EF6C00"/></g><rect x="42" y="92" width="14" height="18" rx="5" fill="#EF6C00"/><rect x="72" y="92" width="14" height="18" rx="5" fill="#EF6C00"/><polygon points="64,22 98,42 90,98 38,98 30,42" fill="#EF6C00"/><rect x="40" y="48" width="48" height="14" rx="6" fill="#111"/><rect class="mob-eye-glow" x="45" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><rect class="mob-eye-glow" x="68" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><text x="64" y="84" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">ERR</text></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>哈希碰撞巫妖</b>
+        <span class="tag">无序散列诅咒</span>
+        <span class="topic">字典与集合</span>
+      </div>
+      <div class="mob-card boss" style="--c:#D32F2F;--d:200ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><g class="mob-float-rune"><circle cx="64" cy="66" r="44" fill="none" stroke="#D32F2F" stroke-width="5" stroke-dasharray="10 6"/></g><g class="mob-wing-l"><path d="M24 66 Q8 46 18 32" stroke="#D32F2F" stroke-width="6" fill="none" stroke-linecap="round"/></g><g class="mob-wing-r"><path d="M104 66 Q120 46 110 32" stroke="#D32F2F" stroke-width="6" fill="none" stroke-linecap="round"/></g><ellipse cx="64" cy="66" rx="32" ry="20" fill="#111" stroke="#FF5252" stroke-width="3"/><circle class="mob-eye-glow" cx="64" cy="66" r="11" fill="#FF1744"/><circle cx="64" cy="66" r="4" fill="#fff"/></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>无限递归深渊</b>
+        <span class="tag">栈溢出虚空眼</span>
+        <span class="topic">函数</span>
+      </div>
+      <div class="mob-card boss" style="--c:#455A64;--d:240ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.15)"/><g class="mob-arm-l"><rect x="12" y="54" width="16" height="34" rx="7" fill="#455A64"/></g><g class="mob-arm-r"><rect x="100" y="54" width="16" height="34" rx="7" fill="#455A64"/></g><rect x="42" y="92" width="14" height="18" rx="5" fill="#455A64"/><rect x="72" y="92" width="14" height="18" rx="5" fill="#455A64"/><polygon points="64,22 98,42 90,98 38,98 30,42" fill="#455A64"/><rect x="40" y="48" width="48" height="14" rx="6" fill="#111"/><rect class="mob-eye-glow" x="45" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><rect class="mob-eye-glow" x="68" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><text x="64" y="84" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">ERR</text></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>未闭句柄幽灵</b>
+        <span class="tag">内存泄露怨念</span>
+        <span class="topic">文件操作</span>
+      </div>
+      <div class="mob-card boss" style="--c:#7B1FA2;--d:280ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.15)"/><g class="mob-arm-l"><rect x="12" y="54" width="16" height="34" rx="7" fill="#7B1FA2"/></g><g class="mob-arm-r"><rect x="100" y="54" width="16" height="34" rx="7" fill="#7B1FA2"/></g><rect x="42" y="92" width="14" height="18" rx="5" fill="#7B1FA2"/><rect x="72" y="92" width="14" height="18" rx="5" fill="#7B1FA2"/><polygon points="64,22 98,42 90,98 38,98 30,42" fill="#7B1FA2"/><rect x="40" y="48" width="48" height="14" rx="6" fill="#111"/><rect class="mob-eye-glow" x="45" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><rect class="mob-eye-glow" x="68" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><text x="64" y="84" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">ERR</text></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>分词混乱巨兽</b>
+        <span class="tag">词频风暴</span>
+        <span class="topic">中文文本分析基础</span>
+      </div>
+      <div class="mob-card boss" style="--c:#1565C0;--d:320ms">
+        <div class="mob-art"><svg class="mob-body-svg " viewBox="0 0 128 120"><g class="mob-breathe"><ellipse cx="64" cy="112" rx="34" ry="6" fill="rgba(0,0,0,.15)"/><g class="mob-arm-l"><rect x="12" y="54" width="16" height="34" rx="7" fill="#1565C0"/></g><g class="mob-arm-r"><rect x="100" y="54" width="16" height="34" rx="7" fill="#1565C0"/></g><rect x="42" y="92" width="14" height="18" rx="5" fill="#1565C0"/><rect x="72" y="92" width="14" height="18" rx="5" fill="#1565C0"/><polygon points="64,22 98,42 90,98 38,98 30,42" fill="#1565C0"/><rect x="40" y="48" width="48" height="14" rx="6" fill="#111"/><rect class="mob-eye-glow" x="45" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><rect class="mob-eye-glow" x="68" y="52" width="15" height="6" rx="2" fill="#00E5FF"/><text x="64" y="84" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">NaN</text></g><g class="mob-float-rune"><polygon points="44,18 52,6 64,16 76,6 84,18 80,25 48,25" fill="#F59E0B" stroke="#92400E" stroke-width="1.5"/></g></svg></div>
+        <b>维度灾难巨像</b>
+        <span class="tag">NaN 矩阵碾压</span>
+        <span class="topic">pandas、numpy、matplotlib</span>
+      </div>
+      </div>
+
+      <div class="pets-head" style="margin-top:34px">
+        <h3>宠物自己画</h3>
+        <p>256×256 画板，6 个色、三档笔、撤销清空；画完存成 PNG，进 App 的宠物工坊「相册导入」就能用。</p>
+      </div>
+      <div class="studio">
+        <div class="pad-box">
+          <canvas id="pw-pad" width="256" height="256"></canvas>
+          <div class="swatches" id="pw-swatches"></div>
+          <div class="sizes">
+            <button class="mini" data-size="3" type="button">细</button>
+            <button class="mini on" data-size="6" type="button">中</button>
+            <button class="mini" data-size="12" type="button">粗</button>
+            <button class="mini" id="pw-undo" type="button">撤销</button>
+            <button class="mini" id="pw-clear" type="button">清空</button>
+          </div>
+        </div>
+        <div class="side">
+          <p class="side-hint">· 画完点「保存 PNG」存到手机，App 里相册导入即可<br>
+            · 也可以直接导一张表情包，App 会自动裁成正方形<br>
+            · 宠物只是形象，战力来自装备和你的正确率</p>
+          <button class="b2 primary" id="pw-save" type="button">保存 PNG</button>
+          <button class="b2 ghost" id="pw-demo" type="button">载入示例小蛇</button>
+        </div>
+      </div>
+
+      <div class="pets-head" style="margin-top:34px">
+        <h3>装备五阶 · 打到就变强</h3>
+        <p>武器、护甲、饰品三个槽，外加宠物饰品；层数越高，紫装金装概率越大。</p>
+      </div>
+      <div class="rare-list">
+        <div class="rare" style="border-left-color:#A8A29E"><b>白 · 普通</b><span>1 条词条</span></div>
+        <div class="rare" style="border-left-color:#2E7D32"><b>绿 · 精良</b><span>2 条词条</span></div>
+        <div class="rare" style="border-left-color:#1565C0"><b>蓝 · 稀有</b><span>2 条词条 · 数值更高</span></div>
+        <div class="rare" style="border-left-color:#7B1FA2"><b>紫 · 史诗</b><span>3 条词条</span></div>
+        <div class="rare" style="border-left-color:#D97706"><b>金 · 传说</b><span>4 条词条 · 掉落率最低</span></div>
+      </div>
+      <div class="chips">
+        <span class="chip">连击上限 +0.6x</span><span class="chip">无损跳过 ×2</span>
+        <span class="chip">答错免伤护盾</span><span class="chip">反伤 25 HP</span>
+        <span class="chip">速答 +4s</span><span class="chip">暴击 +20%</span>
+        <span class="chip">掉率等效层数 +8</span><span class="chip">…共 30 种</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" style="padding:10px 18px 50px;color:#9BAE95;font-size:12px;text-align:center">
+  Py.Rev · 无限副本 · 完全离线<br>
+  <a href="../" style="color:#9BAE95">回首页</a> ·
+  <a href="../download/" style="color:#9BAE95">下载</a> ·
+  <a href="../web/" style="color:#9BAE95">网页版</a>
+</div>
+
+<script>
+/* ================= 宠物系统（首页内嵌） ================= */
+(function(){
+  var root=document.getElementById('pw-arena');
+  if(!root) return;
+  var SNAKE='<svg viewBox="0 0 128 128"><ellipse cx="64" cy="112" rx="34" ry="7" fill="rgba(0,0,0,.25)"/>'+
+    '<path d="M40 108 C20 96 24 70 44 62 C60 55 78 60 86 74 C94 88 78 104 62 108 Z" fill="#4F7A3A"/>'+
+    '<path d="M84 74 C96 62 104 48 96 38 C90 30 78 32 76 42" fill="none" stroke="#4F7A3A" stroke-width="13" stroke-linecap="round"/>'+
+    '<circle cx="88" cy="42" r="4.2" fill="#0E1410"/><circle cx="98" cy="44" r="4.2" fill="#0E1410"/>'+
+    '<path d="M88 54 q6 5 12 0" stroke="#0E1410" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+
+  var MOBS=[{"name": "SyntaxError 粘液怪", "tag": "语法缺冒号", "shape": "slime", "color": "#43A047", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"108\" rx=\"36\" ry=\"7\" fill=\"rgba(0,0,0,.12)\"/><path d=\"M22 102 Q18 46 64 38 Q110 46 106 102 Q84 110 64 104 Q44 110 22 102 Z\" fill=\"#43A047\"/><g class=\"mob-arm-l\"><path d=\"M24 80 Q10 70 16 58\" stroke=\"#43A047\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/></g><g class=\"mob-arm-r\"><path d=\"M104 80 Q118 70 112 58\" stroke=\"#43A047\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/></g><circle cx=\"48\" cy=\"68\" r=\"8\" fill=\"#fff\"/><circle cx=\"80\" cy=\"68\" r=\"8\" fill=\"#fff\"/><circle class=\"mob-eye-glow\" cx=\"50\" cy=\"68\" r=\"4\" fill=\"#111\"/><circle class=\"mob-eye-glow\" cx=\"78\" cy=\"68\" r=\"4\" fill=\"#111\"/><text x=\"64\" y=\"92\" font-size=\"16\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">;</text></g></svg>"}, {"name": "IndexError 越界哥布林", "tag": "下标越界刀", "shape": "goblin", "color": "#FB8C00", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"30\" ry=\"6\" fill=\"rgba(0,0,0,.12)\"/><g class=\"mob-arm-l\"><path d=\"M36 72 L16 60 L20 44\" stroke=\"#FB8C00\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/><polygon points=\"14,32 28,46 16,50\" fill=\"#90A4AE\"/></g><g class=\"mob-arm-r\"><path d=\"M92 72 L112 82\" stroke=\"#FB8C00\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/></g><rect x=\"44\" y=\"88\" width=\"12\" height=\"22\" rx=\"5\" fill=\"#FB8C00\"/><rect x=\"72\" y=\"88\" width=\"12\" height=\"22\" rx=\"5\" fill=\"#FB8C00\"/><polygon points=\"22,40 42,50 36,30\" fill=\"#FB8C00\"/><polygon points=\"106,40 86,50 92,30\" fill=\"#FB8C00\"/><rect x=\"36\" y=\"38\" width=\"56\" height=\"54\" rx=\"18\" fill=\"#FB8C00\"/><circle class=\"mob-eye-glow\" cx=\"50\" cy=\"58\" r=\"5\" fill=\"#FFE082\"/><circle class=\"mob-eye-glow\" cx=\"78\" cy=\"58\" r=\"5\" fill=\"#FFE082\"/><text x=\"64\" y=\"82\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">[-1]</text></g></svg>"}, {"name": "TypeError 吸血夜蝠", "tag": "str+int 撕咬", "shape": "bat", "color": "#8E24AA", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><g class=\"mob-wing-l\"><path d=\"M44 58 Q14 26 8 64 Q26 68 44 76 Z\" fill=\"#8E24AA\"/></g><g class=\"mob-wing-r\"><path d=\"M84 58 Q114 26 120 64 Q102 68 84 76 Z\" fill=\"#8E24AA\"/></g><ellipse cx=\"64\" cy=\"68\" rx=\"22\" ry=\"26\" fill=\"#8E24AA\"/><polygon points=\"48,46 53,28 60,46\" fill=\"#8E24AA\"/><polygon points=\"68,46 75,28 80,46\" fill=\"#8E24AA\"/><circle class=\"mob-eye-glow\" cx=\"55\" cy=\"62\" r=\"5\" fill=\"#FFEB3B\"/><circle class=\"mob-eye-glow\" cx=\"73\" cy=\"62\" r=\"5\" fill=\"#FFEB3B\"/><polygon points=\"56,76 60,86 64,76\" fill=\"#fff\"/><polygon points=\"64,76 68,86 72,76\" fill=\"#fff\"/></g></svg>"}, {"name": "KeyError 噬人宝箱", "tag": "查无此键陷阱", "shape": "mimic", "color": "#D81B60", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"110\" rx=\"36\" ry=\"6\" fill=\"rgba(0,0,0,.14)\"/><g class=\"mob-arm-l\"><path d=\"M26 78 Q8 90 16 104\" stroke=\"#D81B60\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/></g><g class=\"mob-arm-r\"><path d=\"M102 78 Q120 90 112 104\" stroke=\"#D81B60\" stroke-width=\"7\" stroke-linecap=\"round\" fill=\"none\"/></g><rect x=\"26\" y=\"42\" width=\"76\" height=\"62\" rx=\"12\" fill=\"#5D4037\" stroke=\"#D81B60\" stroke-width=\"4\"/><rect x=\"26\" y=\"64\" width=\"76\" height=\"16\" fill=\"#111\"/><polygon points=\"34,64 42,76 50,64\" fill=\"#fff\"/><polygon points=\"56,64 64,76 72,64\" fill=\"#fff\"/><polygon points=\"78,64 86,76 94,64\" fill=\"#fff\"/><circle class=\"mob-eye-glow\" cx=\"48\" cy=\"53\" r=\"5\" fill=\"#FF5252\"/><circle class=\"mob-eye-glow\" cx=\"80\" cy=\"53\" r=\"5\" fill=\"#FF5252\"/></g></svg>"}, {"name": "ZeroDivision 裂变弹", "tag": "除零倒计时", "shape": "bomb", "color": "#E53935", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"30\" ry=\"6\" fill=\"rgba(0,0,0,.14)\"/><path d=\"M64 38 Q78 20 92 26\" stroke=\"#FFB300\" stroke-width=\"5\" fill=\"none\"/><circle class=\"mob-eye-glow\" cx=\"94\" cy=\"26\" r=\"8\" fill=\"#FFEB3B\"/><rect x=\"44\" y=\"96\" width=\"12\" height=\"14\" rx=\"4\" fill=\"#37474F\"/><rect x=\"72\" y=\"96\" width=\"12\" height=\"14\" rx=\"4\" fill=\"#37474F\"/><circle cx=\"64\" cy=\"70\" r=\"32\" fill=\"#263238\" stroke=\"#E53935\" stroke-width=\"4\"/><text x=\"64\" y=\"78\" font-size=\"22\" font-weight=\"bold\" fill=\"#FF5252\" text-anchor=\"middle\">/0</text></g></svg>"}, {"name": "ImportError 依赖蜘蛛", "tag": "找不到模块", "shape": "spider", "color": "#37474F", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><g class=\"mob-arm-l\"><path d=\"M40 70 L14 54 L8 76 M40 78 L12 78 L10 98 M44 86 L20 98 L18 112\" stroke=\"#37474F\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/></g><g class=\"mob-arm-r\"><path d=\"M88 70 L114 54 L120 76 M88 78 L116 78 L118 98 M84 86 L108 98 L110 112\" stroke=\"#37474F\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/></g><circle cx=\"64\" cy=\"74\" r=\"24\" fill=\"#37474F\"/><circle cx=\"64\" cy=\"52\" r=\"14\" fill=\"#37474F\"/><circle class=\"mob-eye-glow\" cx=\"57\" cy=\"50\" r=\"4\" fill=\"#FF5252\"/><circle class=\"mob-eye-glow\" cx=\"71\" cy=\"50\" r=\"4\" fill=\"#FF5252\"/><circle cx=\"51\" cy=\"56\" r=\"2.5\" fill=\"#FFEB3B\"/><circle cx=\"77\" cy=\"56\" r=\"2.5\" fill=\"#FFEB3B\"/></g></svg>"}, {"name": "Indentation 缩进蟒", "tag": "空格Tab混咬", "shape": "snake", "color": "#00897B", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"110\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.12)\"/><path d=\"M36 104 Q94 104 86 84 Q42 78 52 56 Q62 36 82 40\" stroke=\"#00897B\" stroke-width=\"18\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"82\" cy=\"40\" r=\"14\" fill=\"#00897B\"/><path d=\"M94 44 L106 40 M94 44 L105 50\" stroke=\"#EF4444\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle class=\"mob-eye-glow\" cx=\"84\" cy=\"36\" r=\"4\" fill=\"#FFEB3B\"/></g></svg>"}, {"name": "NameError 未定义幽灵", "tag": "变量凭空消失", "shape": "wraith", "color": "#5C6BC0", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><g class=\"mob-float-rune\"><path d=\"M32 96 Q28 42 64 28 Q100 42 96 96 L84 84 L72 98 L64 84 L56 98 L44 84 Z\" fill=\"#5C6BC0\" opacity=\".9\"/></g><g class=\"mob-arm-l\"><path d=\"M34 62 Q14 54 18 42\" stroke=\"#5C6BC0\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/></g><g class=\"mob-arm-r\"><path d=\"M94 62 Q114 54 110 42\" stroke=\"#5C6BC0\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/></g><circle class=\"mob-eye-glow\" cx=\"52\" cy=\"56\" r=\"6\" fill=\"#00E5FF\"/><circle class=\"mob-eye-glow\" cx=\"76\" cy=\"56\" r=\"6\" fill=\"#00E5FF\"/><text x=\"64\" y=\"78\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">None</text></g></svg>"}, {"name": "Deadlock 死锁巨蟹", "tag": "双钳卡死", "shape": "crab", "color": "#E64A19", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><g class=\"mob-arm-l\"><path d=\"M36 72 L16 54\" stroke=\"#E64A19\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"16\" cy=\"46\" r=\"12\" fill=\"#E64A19\"/><polygon points=\"16,46 6,34 16,38\" fill=\"#FFFDF8\"/></g><g class=\"mob-arm-r\"><path d=\"M92 72 L112 54\" stroke=\"#E64A19\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"112\" cy=\"46\" r=\"12\" fill=\"#E64A19\"/><polygon points=\"112,46 122,34 112,38\" fill=\"#FFFDF8\"/></g><ellipse cx=\"64\" cy=\"78\" rx=\"30\" ry=\"20\" fill=\"#E64A19\"/><path d=\"M40 94 L30 108 M52 96 L46 110 M76 96 L82 110 M88 94 L98 108\" stroke=\"#E64A19\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle class=\"mob-eye-glow\" cx=\"52\" cy=\"60\" r=\"5\" fill=\"#fff\"/><circle class=\"mob-eye-glow\" cx=\"76\" cy=\"60\" r=\"5\" fill=\"#fff\"/><circle cx=\"52\" cy=\"60\" r=\"2.5\" fill=\"#111\"/><circle cx=\"76\" cy=\"60\" r=\"2.5\" fill=\"#111\"/></g></svg>"}, {"name": "GIL 多线程章鱼", "tag": "八手抢锁", "shape": "octo", "color": "#8D6E63", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><g class=\"mob-arm-l\"><path d=\"M44 82 Q24 98 18 110 M52 86 Q38 102 36 114\" stroke=\"#8D6E63\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/></g><g class=\"mob-arm-r\"><path d=\"M84 82 Q104 98 110 110 M76 86 Q90 102 92 114\" stroke=\"#8D6E63\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/></g><circle cx=\"64\" cy=\"58\" r=\"28\" fill=\"#8D6E63\"/><circle class=\"mob-eye-glow\" cx=\"52\" cy=\"56\" r=\"6\" fill=\"#FFEB3B\"/><circle class=\"mob-eye-glow\" cx=\"76\" cy=\"56\" r=\"6\" fill=\"#FFEB3B\"/><text x=\"64\" y=\"76\" font-size=\"13\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">GIL</text></g></svg>"}, {"name": "ValueError 毒刺仙人掌", "tag": "强转类型扎手", "shape": "cactus", "color": "#558B2F", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"28\" ry=\"6\" fill=\"rgba(0,0,0,.12)\"/><g class=\"mob-arm-l\"><path d=\"M44 72 L24 72 L24 50\" stroke=\"#558B2F\" stroke-width=\"14\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g class=\"mob-arm-r\"><path d=\"M84 66 L104 66 L104 44\" stroke=\"#558B2F\" stroke-width=\"14\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><rect x=\"46\" y=\"30\" width=\"36\" height=\"78\" rx=\"18\" fill=\"#558B2F\"/><circle class=\"mob-eye-glow\" cx=\"56\" cy=\"54\" r=\"4\" fill=\"#FF5252\"/><circle class=\"mob-eye-glow\" cx=\"72\" cy=\"54\" r=\"4\" fill=\"#FF5252\"/><path d=\"M54 68 L60 64 L64 68 L68 64 L74 68\" stroke=\"#fff\" stroke-width=\"3\" fill=\"none\"/></g></svg>"}, {"name": "MemoryError 溢出骷髅", "tag": "内存吃光", "shape": "skull", "color": "#455A64", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><g class=\"mob-arm-l\"><path d=\"M36 86 L18 72\" stroke=\"#CFD8DC\" stroke-width=\"7\" stroke-linecap=\"round\"/></g><g class=\"mob-arm-r\"><path d=\"M92 86 L110 72\" stroke=\"#CFD8DC\" stroke-width=\"7\" stroke-linecap=\"round\"/></g><circle cx=\"64\" cy=\"56\" r=\"28\" fill=\"#ECEFF1\" stroke=\"#455A64\" stroke-width=\"3\"/><rect x=\"48\" y=\"76\" width=\"32\" height=\"18\" rx=\"4\" fill=\"#ECEFF1\" stroke=\"#455A64\" stroke-width=\"2\"/><circle class=\"mob-eye-glow\" cx=\"53\" cy=\"56\" r=\"7\" fill=\"#111\"/><circle class=\"mob-eye-glow\" cx=\"75\" cy=\"56\" r=\"7\" fill=\"#111\"/><circle cx=\"53\" cy=\"56\" r=\"3\" fill=\"#FF1744\"/><circle cx=\"75\" cy=\"56\" r=\"3\" fill=\"#FF1744\"/></g></svg>"}];
+  var BOSS=[{"name": "解释器哨兵", "tag": "字节码护甲", "shape": "sentinel", "color": "#3949AB", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.15)\"/><g class=\"mob-arm-l\"><rect x=\"12\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#3949AB\"/></g><g class=\"mob-arm-r\"><rect x=\"100\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#3949AB\"/></g><rect x=\"42\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#3949AB\"/><rect x=\"72\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#3949AB\"/><polygon points=\"64,22 98,42 90,98 38,98 30,42\" fill=\"#3949AB\"/><rect x=\"40\" y=\"48\" width=\"48\" height=\"14\" rx=\"6\" fill=\"#111\"/><rect class=\"mob-eye-glow\" x=\"45\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><rect class=\"mob-eye-glow\" x=\"68\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><text x=\"64\" y=\"84\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">ERR</text></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}, {"name": "缩进魔偶", "tag": "Tab/空格混用重击", "shape": "golem", "color": "#00897B", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.15)\"/><g class=\"mob-arm-l\"><rect x=\"12\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#00897B\"/></g><g class=\"mob-arm-r\"><rect x=\"100\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#00897B\"/></g><rect x=\"42\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#00897B\"/><rect x=\"72\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#00897B\"/><polygon points=\"64,22 98,42 90,98 38,98 30,42\" fill=\"#00897B\"/><rect x=\"40\" y=\"48\" width=\"48\" height=\"14\" rx=\"6\" fill=\"#111\"/><rect class=\"mob-eye-glow\" x=\"45\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><rect class=\"mob-eye-glow\" x=\"68\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><text x=\"64\" y=\"84\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">TAB</text></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}, {"name": "死循环九头蛇", "tag": "无限头颅再生", "shape": "hydra", "color": "#C2185B", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"38\" ry=\"7\" fill=\"rgba(0,0,0,.16)\"/><g class=\"mob-arm-l\"><path d=\"M44 96 Q20 64 30 38\" stroke=\"#C2185B\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"30\" cy=\"38\" r=\"12\" fill=\"#C2185B\"/><circle class=\"mob-eye-glow\" cx=\"30\" cy=\"38\" r=\"4\" fill=\"#FFEB3B\"/></g><g class=\"mob-arm-r\"><path d=\"M84 96 Q108 64 98 38\" stroke=\"#C2185B\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"98\" cy=\"38\" r=\"12\" fill=\"#C2185B\"/><circle class=\"mob-eye-glow\" cx=\"98\" cy=\"38\" r=\"4\" fill=\"#FFEB3B\"/></g><path d=\"M64 102 L64 32\" stroke=\"#C2185B\" stroke-width=\"16\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"32\" r=\"15\" fill=\"#C2185B\"/><circle class=\"mob-eye-glow\" cx=\"64\" cy=\"32\" r=\"5\" fill=\"#FFEB3B\"/><ellipse cx=\"64\" cy=\"96\" rx=\"26\" ry=\"14\" fill=\"#C2185B\"/></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}, {"name": "浅拷贝镜像怪", "tag": "答错触发别名反伤", "shape": "mirror", "color": "#5E35B1", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.15)\"/><g class=\"mob-arm-l\"><rect x=\"12\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#5E35B1\"/></g><g class=\"mob-arm-r\"><rect x=\"100\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#5E35B1\"/></g><rect x=\"42\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#5E35B1\"/><rect x=\"72\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#5E35B1\"/><polygon points=\"64,22 98,42 90,98 38,98 30,42\" fill=\"#5E35B1\"/><rect x=\"40\" y=\"48\" width=\"48\" height=\"14\" rx=\"6\" fill=\"#111\"/><rect class=\"mob-eye-glow\" x=\"45\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><rect class=\"mob-eye-glow\" x=\"68\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><text x=\"64\" y=\"84\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">ERR</text></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}, {"name": "哈希碰撞巫妖", "tag": "无序散列诅咒", "shape": "lich", "color": "#EF6C00", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.15)\"/><g class=\"mob-arm-l\"><rect x=\"12\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#EF6C00\"/></g><g class=\"mob-arm-r\"><rect x=\"100\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#EF6C00\"/></g><rect x=\"42\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#EF6C00\"/><rect x=\"72\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#EF6C00\"/><polygon points=\"64,22 98,42 90,98 38,98 30,42\" fill=\"#EF6C00\"/><rect x=\"40\" y=\"48\" width=\"48\" height=\"14\" rx=\"6\" fill=\"#111\"/><rect class=\"mob-eye-glow\" x=\"45\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><rect class=\"mob-eye-glow\" x=\"68\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><text x=\"64\" y=\"84\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">ERR</text></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}, {"name": "无限递归深渊", "tag": "栈溢出虚空眼", "shape": "abyss", "color": "#D32F2F", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><g class=\"mob-float-rune\"><circle cx=\"64\" cy=\"66\" r=\"44\" fill=\"none\" stroke=\"#D32F2F\" stroke-width=\"5\" stroke-dasharray=\"10 6\"/></g><g class=\"mob-wing-l\"><path d=\"M24 66 Q8 46 18 32\" stroke=\"#D32F2F\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/></g><g class=\"mob-wing-r\"><path d=\"M104 66 Q120 46 110 32\" stroke=\"#D32F2F\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/></g><ellipse cx=\"64\" cy=\"66\" rx=\"32\" ry=\"20\" fill=\"#111\" stroke=\"#FF5252\" stroke-width=\"3\"/><circle class=\"mob-eye-glow\" cx=\"64\" cy=\"66\" r=\"11\" fill=\"#FF1744\"/><circle cx=\"64\" cy=\"66\" r=\"4\" fill=\"#fff\"/></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}, {"name": "未闭句柄幽灵", "tag": "内存泄露怨念", "shape": "ghost", "color": "#455A64", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.15)\"/><g class=\"mob-arm-l\"><rect x=\"12\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#455A64\"/></g><g class=\"mob-arm-r\"><rect x=\"100\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#455A64\"/></g><rect x=\"42\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#455A64\"/><rect x=\"72\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#455A64\"/><polygon points=\"64,22 98,42 90,98 38,98 30,42\" fill=\"#455A64\"/><rect x=\"40\" y=\"48\" width=\"48\" height=\"14\" rx=\"6\" fill=\"#111\"/><rect class=\"mob-eye-glow\" x=\"45\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><rect class=\"mob-eye-glow\" x=\"68\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><text x=\"64\" y=\"84\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">ERR</text></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}, {"name": "分词混乱巨兽", "tag": "词频风暴", "shape": "beast", "color": "#7B1FA2", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.15)\"/><g class=\"mob-arm-l\"><rect x=\"12\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#7B1FA2\"/></g><g class=\"mob-arm-r\"><rect x=\"100\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#7B1FA2\"/></g><rect x=\"42\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#7B1FA2\"/><rect x=\"72\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#7B1FA2\"/><polygon points=\"64,22 98,42 90,98 38,98 30,42\" fill=\"#7B1FA2\"/><rect x=\"40\" y=\"48\" width=\"48\" height=\"14\" rx=\"6\" fill=\"#111\"/><rect class=\"mob-eye-glow\" x=\"45\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><rect class=\"mob-eye-glow\" x=\"68\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><text x=\"64\" y=\"84\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">ERR</text></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}, {"name": "维度灾难巨像", "tag": "NaN 矩阵碾压", "shape": "titan", "color": "#1565C0", "svg": "<svg class=\"mob-body-svg \" viewBox=\"0 0 128 120\"><g class=\"mob-breathe\"><ellipse cx=\"64\" cy=\"112\" rx=\"34\" ry=\"6\" fill=\"rgba(0,0,0,.15)\"/><g class=\"mob-arm-l\"><rect x=\"12\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#1565C0\"/></g><g class=\"mob-arm-r\"><rect x=\"100\" y=\"54\" width=\"16\" height=\"34\" rx=\"7\" fill=\"#1565C0\"/></g><rect x=\"42\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#1565C0\"/><rect x=\"72\" y=\"92\" width=\"14\" height=\"18\" rx=\"5\" fill=\"#1565C0\"/><polygon points=\"64,22 98,42 90,98 38,98 30,42\" fill=\"#1565C0\"/><rect x=\"40\" y=\"48\" width=\"48\" height=\"14\" rx=\"6\" fill=\"#111\"/><rect class=\"mob-eye-glow\" x=\"45\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><rect class=\"mob-eye-glow\" x=\"68\" y=\"52\" width=\"15\" height=\"6\" rx=\"2\" fill=\"#00E5FF\"/><text x=\"64\" y=\"84\" font-size=\"14\" font-weight=\"bold\" fill=\"#fff\" text-anchor=\"middle\">NaN</text></g><g class=\"mob-float-rune\"><polygon points=\"44,18 52,6 64,16 76,6 84,18 80,25 48,25\" fill=\"#F59E0B\" stroke=\"#92400E\" stroke-width=\"1.5\"/></g></svg>"}];
+  var $=function(s){return document.querySelector(s);};
+  var mobHp=120,mobMax=120,petHp=100,petMax=100,combo=0;
+
+  function paint(){
+    var mh=$('#pw-mobHp'), ph=$('#pw-petHp');
+    if(mh) mh.style.width=Math.max(0,mobHp/mobMax*100)+'%';
+    if(ph) ph.style.width=Math.max(0,petHp/petMax*100)+'%';
+    $('#pw-mobHpNum').textContent=Math.max(0,mobHp)+' / '+mobMax;
+    $('#pw-petHpNum').textContent=Math.max(0,petHp)+' / '+petMax;
+  }
+  function pop(el,text,cls){
+    var d=document.createElement('div');
+    d.className='pop '+(cls||'dmg'); d.textContent=text;
+    el.appendChild(d); setTimeout(function(){d.remove();},1000);
+  }
+  function randMob(){
+    var boss=Math.random()<0.3, list=boss?BOSS:MOBS, m=list[Math.floor(Math.random()*list.length)];
+    mobMax=boss?220:120; mobHp=mobMax;
+    $('#pw-mobArt').innerHTML=m.svg;
+    $('#pw-mobName').textContent=m.name+(boss?' · BOSS':'');
+    paint();
+  }
+  function attack(crit){
+    var base=14+Math.floor(Math.random()*20)+combo*4;
+    var critHit=crit||Math.random()<0.18;
+    var dmg=critHit?Math.round(base*1.8):base;
+    mobHp-=dmg; combo=Math.min(combo+1,6);
+    pop($('#pw-mf'),'-'+dmg+(critHit?' 暴击!':''),critHit?'crit':'dmg');
+    root.classList.remove('shake'); void root.offsetWidth; root.classList.add('shake');
+    if(mobHp<=0){ pop($('#pw-mf'),'击败!','crit'); combo=0; setTimeout(randMob,620); }
+    paint();
+  }
+  $('#pw-petArt').innerHTML=SNAKE;
+  randMob(); paint();
+  $('#pw-hit').onclick=function(){attack(false);};
+  $('#pw-crit').onclick=function(){attack(true);};
+  $('#pw-next').onclick=randMob;
+
+  /* ---- 画板 ---- */
+  var cv=$('#pw-pad'); if(!cv) return;
+  var cx=cv.getContext('2d');
+  var COLORS=['#1C1812','#E53935','#1E88E5','#43A047','#FB8C00','#8E24AA'];
+  var color=COLORS[0], size=6, drawing=false, history=[];
+  function reset(){ cx.fillStyle='#FFFDF8'; cx.fillRect(0,0,256,256); }
+  function snap(){ history.push(cv.toDataURL()); if(history.length>15) history.shift(); }
+  function pos(e){
+    var r=cv.getBoundingClientRect(), t=e.touches?e.touches[0]:e;
+    return [(t.clientX-r.left)*256/r.width,(t.clientY-r.top)*256/r.height];
+  }
+  function start(e){
+    e.preventDefault(); snap(); drawing=true;
+    var p=pos(e); cx.beginPath(); cx.moveTo(p[0],p[1]);
+    cx.lineCap='round'; cx.lineJoin='round'; cx.strokeStyle=color; cx.lineWidth=size;
+    cx.lineTo(p[0]+0.1,p[1]+0.1); cx.stroke();
+  }
+  function move(e){ if(!drawing) return; e.preventDefault(); var p=pos(e); cx.lineTo(p[0],p[1]); cx.stroke(); }
+  function end(){ drawing=false; }
+  cv.addEventListener('mousedown',start); cv.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',end);
+  cv.addEventListener('touchstart',start,{passive:false});
+  cv.addEventListener('touchmove',move,{passive:false});
+  cv.addEventListener('touchend',end);
+
+  var swWrap=$('#pw-swatches');
+  COLORS.forEach(function(c,i){
+    var b=document.createElement('div');
+    b.className='sw'+(i===0?' on':''); b.style.background=c;
+    b.onclick=function(){
+      color=c;
+      document.querySelectorAll('.pets .sw').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    };
+    swWrap.appendChild(b);
+  });
+  document.querySelectorAll('#pets [data-size]').forEach(function(b){
+    b.onclick=function(){
+      size=+b.dataset.size;
+      document.querySelectorAll('#pets [data-size]').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+    };
+  });
+  $('#pw-undo').onclick=function(){
+    if(!history.length) return;
+    var im=new Image(); im.onload=function(){ cx.clearRect(0,0,256,256); cx.drawImage(im,0,0); };
+    im.src=history.pop();
+  };
+  $('#pw-clear').onclick=function(){ snap(); reset(); };
+  $('#pw-save').onclick=function(){
+    var a=document.createElement('a'); a.href=cv.toDataURL('image/png');
+    a.download='pyrev-pet.png'; a.click();
+  };
+  $('#pw-demo').onclick=function(){
+    snap(); reset();
+    var im=new Image();
+    var svg=SNAKE.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"');
+    im.onload=function(){ cx.drawImage(im,24,24,208,208); };
+    im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  };
+  reset();
+})();
+</script>
+</body>
+</html>
