@@ -115,6 +115,8 @@ const $ = id => document.getElementById(id);
 const LS_KEY = 'pyrev_dashboard_key', LS_PID = 'pyrev_dashboard_pid';
 /* 预置：这台设备打开就能用；换 key 点「重置连接」 */
 const DEFAULT_KEY = '', DEFAULT_PID = '';
+/* 数据从这一刻重新算起：之前的测试数据一律不计 */
+const RESET_AT = '2026-12-13 08:30:00';  // UTC
 let autoTimer = null, autoOn = true, lastData = null;
 
 function cfg() { return { key: $('key').value.trim(), pid: $('pid').value.trim() }; }
@@ -312,7 +314,7 @@ async function refresh() {
   if (!key || !pid) { $('err').textContent = '先填 API Key 和 Project ID'; return; }
   $('err').textContent = '';
   $('ts').textContent = '加载中…';
-  const D = days(), cond = ex() + pf();
+  const D = days(), cond = ex() + pf() + " AND timestamp >= toDateTime('" + RESET_AT + "')";
   try {
     const [daily, newest, active, totals, fun, feats, featTrend, topics, ansDaily,
       versions, brands, androids, latest, platforms, qids] = await Promise.all([
