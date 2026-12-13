@@ -59,7 +59,9 @@ jobs:
               key = guest or nick
               if key in seen:
                   continue
-              if (nick or "").startswith("测试号"):   # 测试账号不进正式榜，删掉这行就会进
+              if (nick or "").startswith("测试号") or (nick or "") == "空头号":
+                  continue
+              if (guest or "").startswith("g_dummy"):
                   continue
               seen.add(key)
               entries.append({
