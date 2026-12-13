@@ -2,7 +2,7 @@ name: 更新排行榜
 
 on:
   schedule:
-    - cron: "*/5 * * * *"     # 每 5 分钟跑一次，GitHub 可能再延迟 5–15 分钟
+    - cron: "0 14,22 * * *"    # 北京时间 22:00 与次日 06:00 各汇总一次
   workflow_dispatch:           # 也可以在 Actions 页手动点一次
 
 permissions:
@@ -98,7 +98,9 @@ jobs:
                   pet_of[did] = pet
           best = {}
           for nick, floor, tsec, guest, did, _ in dg_rows:
-              if (nick or "").startswith("测试号"):
+              if (nick or "").startswith("测试号") or (nick or "") == "空头号":
+                  continue
+              if (guest or "").startswith("g_dummy"):
                   continue
               name = (pet_of.get(did) or nick or "同学").strip()[:12]
               key = guest or (nick or "游客")
