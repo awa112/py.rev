@@ -47,7 +47,7 @@ jobs:
                      max(timestamp) AS t
               FROM events
               WHERE event = 'leaderboard_submit'
-                AND timestamp >= now() - INTERVAL 60 DAY
+                AND timestamp >= toDateTime('2026-12-13 08:30:00')
               GROUP BY properties.guest, properties.nick, properties.correct,
                        properties.streak, properties.stars, properties.levels
               ORDER BY t DESC
