@@ -2,17 +2,17 @@
   "schema": 1,
   "updated": "2026-12-13",
   "latest": {
-    "versionCode": 152,
-    "versionName": "1.52",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.52.apk",
-    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.52.apk",
-    "size": 11423577,
-    "sha256": "43edc405bc8ba153c629ee686e1d9fde2925702f3d8623ff5a758644ec30e419",
+    "versionCode": 153,
+    "versionName": "1.53",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.53.apk",
+    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.53.apk",
+    "size": 11448153,
+    "sha256": "72c33e4f4fa6eaffe40c4e0ace37b6a611532d9f0223a1e3986f73f63fc56384",
     "force": false,
     "notes": [
-      "排行榜文案改成「每天 6:00、22:00 各汇总一次」，与实际汇总节奏一致",
-      "副本榜显示宠物名字，不再是「同学」",
-      "剩余同 1.51：打开排行榜自动补传成绩"
+      "题目工厂扩产：变式题从 270 道加到 674 道，副本随机池一起变大",
+      "副本答错的题自动写进错题本（原来只记在副本里，错题本看不到）",
+      "旧变式题 id 保持不变，做过的记录不会错位"
     ]
   },
   "notices": [
@@ -28,8 +28,8 @@
       "id": "n20261213",
       "date": "2026-12-13",
       "level": "info",
-      "title": "1.52：榜单每天 6:00 / 22:00 更新",
-      "body": "副本榜显示宠物名；普通榜打开就自动上传，每天 6:00 和 22:00 各汇总一次。",
+      "title": "1.53：副本错题进错题本",
+      "body": "变式题加到 674 道；副本答错的题会自动进错题本，复习页能直接看到。",
       "until": "2027-06-30"
     }
   ]
