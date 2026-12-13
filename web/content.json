@@ -6,7 +6,7 @@
   "version": "1.9",
   "contentVersion": "2026-12-08"
  },
- "exported": "2026-12-09",
+ "exported": "2026-12-13",
  "topics": [
   "计算机基础和 Python 简介",
   "编写简单的程序",
@@ -26601,6 +26601,568 @@
    ]
   }
  ],
+ "dungeonPets": {
+  "schema": 2,
+  "balance": {
+   "baseHp": 100,
+   "baseAtk": 20,
+   "baseCrit": 0.05,
+   "comboStart": 1.0,
+   "comboStep": 0.2,
+   "comboMax": 3.0,
+   "fastBonusSec": 15,
+   "fastMult": 1.25,
+   "healPerFloor": 8,
+   "healPerBoss": 25,
+   "monsterBaseHp": 35,
+   "monsterStepHp": 12,
+   "bossBaseHp": 70,
+   "bossStepHp": 25,
+   "dmgByDiff": {
+    "易": 20,
+    "中": 32,
+    "难": 50
+   },
+   "errHpByDiff": {
+    "易": 12,
+    "中": 18,
+    "难": 25
+   },
+   "scoreByDiff": {
+    "易": 10,
+    "中": 20,
+    "难": 35
+   },
+   "floorBonus": 50,
+   "bossBonus": 150
+  },
+  "monsters": [
+   {
+    "id": "syntax_slime",
+    "shape": "slime",
+    "name": "SyntaxError 粘液怪",
+    "tag": "语法缺冒号",
+    "color": "#43A047"
+   },
+   {
+    "id": "index_goblin",
+    "shape": "goblin",
+    "name": "IndexError 越界哥布林",
+    "tag": "下标越界刀",
+    "color": "#FB8C00"
+   },
+   {
+    "id": "type_bat",
+    "shape": "bat",
+    "name": "TypeError 吸血夜蝠",
+    "tag": "str+int 撕咬",
+    "color": "#8E24AA"
+   },
+   {
+    "id": "key_mimic",
+    "shape": "mimic",
+    "name": "KeyError 噬人宝箱",
+    "tag": "查无此键陷阱",
+    "color": "#D81B60"
+   },
+   {
+    "id": "zero_bomb",
+    "shape": "bomb",
+    "name": "ZeroDivision 裂变弹",
+    "tag": "除零倒计时",
+    "color": "#E53935"
+   },
+   {
+    "id": "import_spider",
+    "shape": "spider",
+    "name": "ImportError 依赖蜘蛛",
+    "tag": "找不到模块",
+    "color": "#37474F"
+   },
+   {
+    "id": "indent_snake",
+    "shape": "snake",
+    "name": "Indentation 缩进蟒",
+    "tag": "空格Tab混咬",
+    "color": "#00897B"
+   },
+   {
+    "id": "name_wraith",
+    "shape": "wraith",
+    "name": "NameError 未定义幽灵",
+    "tag": "变量凭空消失",
+    "color": "#5C6BC0"
+   },
+   {
+    "id": "deadlock_crab",
+    "shape": "crab",
+    "name": "Deadlock 死锁巨蟹",
+    "tag": "双钳卡死",
+    "color": "#E64A19"
+   },
+   {
+    "id": "thread_octo",
+    "shape": "octo",
+    "name": "GIL 多线程章鱼",
+    "tag": "八手抢锁",
+    "color": "#8D6E63"
+   },
+   {
+    "id": "value_cactus",
+    "shape": "cactus",
+    "name": "ValueError 毒刺仙人掌",
+    "tag": "强转类型扎手",
+    "color": "#558B2F"
+   },
+   {
+    "id": "oom_skull",
+    "shape": "skull",
+    "name": "MemoryError 溢出骷髅",
+    "tag": "内存吃光",
+    "color": "#455A64"
+   }
+  ],
+  "bosses": [
+   {
+    "id": "boss_exec",
+    "shape": "sentinel",
+    "topic": "计算机基础和 Python 简介",
+    "name": "解释器哨兵",
+    "mechanic": "字节码护甲",
+    "color": "#3949AB"
+   },
+   {
+    "id": "boss_indent",
+    "shape": "golem",
+    "topic": "编写简单的程序",
+    "name": "缩进魔偶",
+    "mechanic": "Tab/空格混用重击",
+    "color": "#00897B"
+   },
+   {
+    "id": "boss_loop",
+    "shape": "hydra",
+    "topic": "程序流程控制",
+    "name": "死循环九头蛇",
+    "mechanic": "无限头颅再生",
+    "color": "#C2185B"
+   },
+   {
+    "id": "boss_copy",
+    "shape": "mirror",
+    "topic": "列表与元组",
+    "name": "浅拷贝镜像怪",
+    "mechanic": "答错触发别名反伤",
+    "color": "#5E35B1"
+   },
+   {
+    "id": "boss_dict",
+    "shape": "lich",
+    "topic": "字典与集合",
+    "name": "哈希碰撞巫妖",
+    "mechanic": "无序散列诅咒",
+    "color": "#EF6C00"
+   },
+   {
+    "id": "boss_rec",
+    "shape": "abyss",
+    "topic": "函数",
+    "name": "无限递归深渊",
+    "mechanic": "栈溢出虚空眼",
+    "color": "#D32F2F"
+   },
+   {
+    "id": "boss_file",
+    "shape": "ghost",
+    "topic": "文件操作",
+    "name": "未闭句柄幽灵",
+    "mechanic": "内存泄露怨念",
+    "color": "#455A64"
+   },
+   {
+    "id": "boss_jieba",
+    "shape": "beast",
+    "topic": "中文文本分析基础",
+    "name": "分词混乱巨兽",
+    "mechanic": "词频风暴",
+    "color": "#7B1FA2"
+   },
+   {
+    "id": "boss_data",
+    "shape": "titan",
+    "topic": "pandas、numpy、matplotlib",
+    "name": "维度灾难巨像",
+    "mechanic": "NaN 矩阵碾压",
+    "color": "#1565C0"
+   }
+  ],
+  "buffs": [
+   {
+    "id": "try_except",
+    "name": "try...except",
+    "desc": "每 5 层获得 1 次免死护盾（答错不扣血且不断连击）",
+    "tag": "保命"
+   },
+   {
+    "id": "while_true",
+    "name": "while True",
+    "desc": "连击上限额外 +1.0x，但答错额外扣 8 点血",
+    "tag": "高风险"
+   },
+   {
+    "id": "deepcopy",
+    "name": "copy.deepcopy()",
+    "desc": "每次攻击有 35% 概率复制 50% 伤害再打一次",
+    "tag": "爆发"
+   },
+   {
+    "id": "import_math",
+    "name": "import math",
+    "desc": "所有伤害永久 +25%",
+    "tag": "输出"
+   },
+   {
+    "id": "import_time",
+    "name": "import time",
+    "desc": "速答判定时间额外 +4 秒",
+    "tag": "容错"
+   },
+   {
+    "id": "gc_collect",
+    "name": "gc.collect()",
+    "desc": "过层回血额外 +10，HP 上限 +20",
+    "tag": "续航"
+   }
+  ],
+  "gear": {
+   "rarities": [
+    {
+     "tier": 0,
+     "name": "普通",
+     "label": "白",
+     "color": "#78716C",
+     "affixes": 1,
+     "mult": 1.0
+    },
+    {
+     "tier": 1,
+     "name": "精良",
+     "label": "绿",
+     "color": "#2E7D32",
+     "affixes": 2,
+     "mult": 1.35
+    },
+    {
+     "tier": 2,
+     "name": "稀有",
+     "label": "蓝",
+     "color": "#1565C0",
+     "affixes": 2,
+     "mult": 1.8
+    },
+    {
+     "tier": 3,
+     "name": "史诗",
+     "label": "紫",
+     "color": "#7B1FA2",
+     "affixes": 3,
+     "mult": 2.4
+    },
+    {
+     "tier": 4,
+     "name": "传说",
+     "label": "金",
+     "color": "#D97706",
+     "affixes": 4,
+     "mult": 3.2
+    }
+   ],
+   "slots": [
+    {
+     "id": "weapon",
+     "name": "主手语法"
+    },
+    {
+     "id": "armor",
+     "name": "护甲语句"
+    },
+    {
+     "id": "accessory",
+     "name": "饰品模块"
+    }
+   ],
+   "names": {
+    "weapon": [
+     [
+      "print('hi')",
+      "x = 1 + 1",
+      "input() 短棍"
+     ],
+     [
+      "for i in range()",
+      "if x in list:",
+      "def foo(): 刃"
+     ],
+     [
+      "[x for x in a]",
+      "lambda x: x*2",
+      "zip(a, b) 双剑"
+     ],
+     [
+      "yield from gen",
+      "@wraps(fn) 魔杖",
+      "re.compile() 狙击"
+     ],
+     [
+      "async def main():",
+      "__call__(self) 圣剑",
+      "eval(expr) 灭世法杖"
+     ]
+    ],
+    "armor": [
+     [
+      "pass 空甲",
+      "None 斗篷",
+      "bool(0) 轻衣"
+     ],
+     [
+      "if...else 护胸",
+      "while x: 锁甲",
+      "break; continue 盾"
+     ],
+     [
+      "try...except 坚盾",
+      "with open() 重甲",
+      "assert 结界甲"
+     ],
+     [
+      "@dataclass 战甲",
+      "super().__init__ 铠",
+      "threading.Lock 圣盾"
+     ],
+     [
+      "__slots__ 壁垒",
+      "metaclass 永恒甲",
+      "GIL 全局守护"
+     ]
+    ],
+    "accessory": [
+     [
+      "# 注释符",
+      "len() 卷尺",
+      "type() 单片镜"
+     ],
+     [
+      "import math 表",
+      "random.choice 骰",
+      "json.loads() 徽章"
+     ],
+     [
+      "copy.deepcopy() 戒",
+      "set() 去重符",
+      "collections.Counter"
+     ],
+     [
+      "functools.lru_cache",
+      "itertools.chain 链",
+      "heapq 优先核心"
+     ],
+     [
+      "__init__() 起源石",
+      "sys.setrecursionlimit",
+      "ast.literal_eval 圣杯"
+     ]
+    ]
+   }
+  },
+  "chestBuffs": [
+   {
+    "id": "cb_skip_2",
+    "cat": "无损跳过",
+    "name": "pass 语句卷轴",
+    "desc": "获得 2 次「无损跳过」次数（跳过不扣血）"
+   },
+   {
+    "id": "cb_skip_4",
+    "cat": "无损跳过",
+    "name": "continue 疾风步",
+    "desc": "获得 4 次「无损跳过」次数（跳过不扣血）"
+   },
+   {
+    "id": "cb_skip_heal",
+    "cat": "无损跳过",
+    "name": "break 脱战包",
+    "desc": "获得 2 次「无损跳过」，并立即回复 15 HP"
+   },
+   {
+    "id": "cb_err_2",
+    "cat": "无损答错",
+    "name": "except 护身符",
+    "desc": "获得 2 层「无损答错」护盾（答错免伤且不断连击）"
+   },
+   {
+    "id": "cb_err_3",
+    "cat": "无损答错",
+    "name": "finally 绝对防御",
+    "desc": "获得 3 层「无损答错」护盾"
+   },
+   {
+    "id": "cb_err_reflect",
+    "cat": "无损答错",
+    "name": "raise 反伤甲",
+    "desc": "获得 1 层「无损答错」护盾，触发时反伤怪物 25 HP"
+   },
+   {
+    "id": "cb_atk_10",
+    "cat": "局内强化",
+    "name": "语法磨刀石",
+    "desc": "本局固定攻击 +10"
+   },
+   {
+    "id": "cb_atk_18",
+    "cat": "局内强化",
+    "name": "高阶函数核心",
+    "desc": "本局固定攻击 +18"
+   },
+   {
+    "id": "cb_atkp_20",
+    "cat": "局内强化",
+    "name": "列表推导增幅器",
+    "desc": "本局攻击百分比 +20%"
+   },
+   {
+    "id": "cb_crit_12",
+    "cat": "局内强化",
+    "name": "lambda 锐眼",
+    "desc": "本局暴击率 +12%"
+   },
+   {
+    "id": "cb_crit_20",
+    "cat": "局内强化",
+    "name": "正则精准狙击",
+    "desc": "本局暴击率 +20%"
+   },
+   {
+    "id": "cb_hp_30",
+    "cat": "局内强化",
+    "name": "with 上下文补给",
+    "desc": "本局生命上限 +30 并立即回复 30 HP"
+   },
+   {
+    "id": "cb_fast_4",
+    "cat": "局内强化",
+    "name": "time.sleep 怀表",
+    "desc": "本局速答判定时间 +4 秒"
+   },
+   {
+    "id": "cb_combo_06",
+    "cat": "局内强化",
+    "name": "递归连击核心",
+    "desc": "本局连击上限 +0.6x"
+   },
+   {
+    "id": "cb_sac_hp_atk",
+    "cat": "代价换强",
+    "name": "血祭编译器",
+    "desc": "【代价】当前 HP -25 → 【增益】本局固定攻击 +28"
+   },
+   {
+    "id": "cb_sac_mhp_crit",
+    "cat": "代价换强",
+    "name": "玻璃大炮脚本",
+    "desc": "【代价】生命上限 -25 → 【增益】本局暴击率 +28%"
+   },
+   {
+    "id": "cb_sac_cmb_atkp",
+    "cat": "代价换强",
+    "name": "稳健单核模式",
+    "desc": "【代价】连击上限 -0.6x → 【增益】本局攻击百分比 +45%"
+   },
+   {
+    "id": "cb_sac_fast_dmg",
+    "cat": "代价换强",
+    "name": "极速压迫协议",
+    "desc": "【代价】速答时间 -4s → 【增益】本局攻击百分比 +35%"
+   },
+   {
+    "id": "cb_sac_heal_all",
+    "cat": "代价换强",
+    "name": "禁疗狂战士",
+    "desc": "【代价】过层回血归 0 → 【增益】固定攻击 +22 且 暴击 +15%"
+   },
+   {
+    "id": "cb_sac_pct_cmb",
+    "cat": "代价换强",
+    "name": "极限超频",
+    "desc": "【代价】扣除 30% 当前 HP → 【增益】连击上限 +1.2x"
+   },
+   {
+    "id": "cb_sac_scr_hp",
+    "cat": "代价换强",
+    "name": "保命重修险",
+    "desc": "【代价】本局分数加成 -15% → 【增益】生命上限 +60 并回 60 HP"
+   },
+   {
+    "id": "cb_sac_atk_def",
+    "cat": "代价换强",
+    "name": "龟壳重构",
+    "desc": "【代价】固定攻击 -8 → 【增益】无损答错护盾 +3 且 过层回血 +12"
+   },
+   {
+    "id": "cb_diff_easy_mix",
+    "cat": "题目难度",
+    "name": "考前划重点",
+    "desc": "后续题目优先抽「易/中」难度，本局攻击百分比 -10%"
+   },
+   {
+    "id": "cb_diff_only_easy",
+    "cat": "题目难度",
+    "name": "保底及格卷",
+    "desc": "后续题目只出「易」难度，但本局分数加成 -15%"
+   },
+   {
+    "id": "cb_diff_hard_mix",
+    "cat": "题目难度",
+    "name": "压轴题特训",
+    "desc": "后续题目优先抽「中/难」难度，本局总分加成 +30%"
+   },
+   {
+    "id": "cb_diff_only_hard",
+    "cat": "题目难度",
+    "name": "满分地狱模式",
+    "desc": "后续题目只出「难」题，本局攻击 +35% 且 总分加成 +45%"
+   },
+   {
+    "id": "cb_luck_4",
+    "cat": "高级掉率",
+    "name": "四叶草模块",
+    "desc": "本局结算装备等效层数 +4（提升紫/金装概率）"
+   },
+   {
+    "id": "cb_luck_8",
+    "cat": "高级掉率",
+    "name": "欧皇随机数",
+    "desc": "本局结算装备等效层数 +8（大幅提升紫/金装概率）"
+   },
+   {
+    "id": "cb_luck_trade",
+    "cat": "高级掉率",
+    "name": "赌狗的 try 块",
+    "desc": "【代价】当前 HP -20 → 【增益】结算等效层数 +12"
+   },
+   {
+    "id": "cb_luck_gold",
+    "cat": "高级掉率",
+    "name": "金色传说指针",
+    "desc": "本局结算金装基础概率额外 +12%"
+   }
+  ]
+ },
+ "leaderboard": {
+  "updated": "2026-12-10 00:49",
+  "count": 0,
+  "entries": []
+ },
  "config": {
   "feedbackUrl": "https://docs.qq.com/form/page/DSktSeUNsYmhJZEF3",
   "statsUrl": "https://us.i.posthog.com/batch/",
