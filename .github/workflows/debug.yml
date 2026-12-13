@@ -1,0 +1,31 @@
+name: debug-posthog
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - name: query
+        env:
+          POSTHOG_KEY: ${{ secrets.POSTHOG_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          KEY=os.environ["POSTHOG_KEY"]; PID="802498"
+          API=f"https://us.posthog.com/api/projects/{PID}/query/"
+          def q(label, sql):
+              body=json.dumps({"query":{"kind":"HogQLQuery","query":sql}}).encode()
+              r=urllib.request.Request(API,data=body,headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json"})
+              try:
+                  with urllib.request.urlopen(r,timeout=120) as f: d=json.load(f)
+                  res=d.get("results") or []
+                  print(label, "ERR" if d.get("error") else "OK", d.get("error") or "")
+                  for row in res[:25]: print("  ", row)
+              except urllib.error.HTTPError as e:
+                  print(label, "HTTP", e.code, e.read().decode()[:300])
+          q("普通榜提交（30天）","SELECT properties.nick n, properties.correct c, properties.levels l, properties.guest g, count() times, max(timestamp) t FROM events WHERE event='leaderboard_submit' AND timestamp >= now() - INTERVAL 30 DAY GROUP BY n,c,l,g ORDER BY t DESC LIMIT 20")
+          q("副本榜提交（30天）","SELECT properties.nick n, properties.floor f, properties.time_sec ts, count() times, max(timestamp) t FROM events WHERE event='dungeon_leaderboard_submit' AND timestamp >= now() - INTERVAL 30 DAY GROUP BY n,f,ts ORDER BY t DESC LIMIT 20")
+          q("总事件里的登录/昵称线索","SELECT event, count() c, count(DISTINCT distinct_id) u FROM events WHERE event IN ('leaderboard_submit','dungeon_leaderboard_submit','onboarding_done','consent_accept') GROUP BY event")
+          PY
