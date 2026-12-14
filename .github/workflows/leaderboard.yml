@@ -2,7 +2,7 @@ name: 更新排行榜
 
 on:
   schedule:
-    - cron: "0 14,22 * * *"    # 北京时间 22:00 与次日 06:00 各汇总一次
+    - cron: "0 2,6,10,14 * * *"    # 北京时间 10:00 / 14:00 / 18:00 / 22:00
   workflow_dispatch:           # 也可以在 Actions 页手动点一次
 
 permissions:
