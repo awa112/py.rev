@@ -2,17 +2,17 @@
   "schema": 1,
   "updated": "2026-12-13",
   "latest": {
-    "versionCode": 153,
-    "versionName": "1.53",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.53.apk",
-    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.53.apk",
+    "versionCode": 154,
+    "versionName": "1.54",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.54.apk",
+    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.54.apk",
     "size": 11448153,
-    "sha256": "72c33e4f4fa6eaffe40c4e0ace37b6a611532d9f0223a1e3986f73f63fc56384",
+    "sha256": "341736ab990a956299c3197fda9083da10160633567ffa3022f7e005b2d9f098",
     "force": false,
     "notes": [
-      "题目工厂扩产：变式题从 270 道加到 674 道，副本随机池一起变大",
-      "副本答错的题自动写进错题本（原来只记在副本里，错题本看不到）",
-      "旧变式题 id 保持不变，做过的记录不会错位"
+      "修复：副本排行榜看不到其他玩家的宠物头像",
+      "副本排行榜新增「隐藏头像」开关，一键隐藏全部头像",
+      "汇总时间文案对齐为每天 10:00 / 14:00 / 18:00 / 22:00"
     ]
   },
   "notices": [
@@ -28,8 +28,8 @@
       "id": "n20261213",
       "date": "2026-12-13",
       "level": "info",
-      "title": "1.53：副本错题进错题本",
-      "body": "变式题加到 674 道；副本答错的题会自动进错题本，复习页能直接看到。",
+      "title": "1.54：副本榜能看头像了",
+      "body": "排行榜现在带宠物头像，也能一键隐藏；每天 10/14/18/22 点各汇总一次。",
       "until": "2027-06-30"
     }
   ]
