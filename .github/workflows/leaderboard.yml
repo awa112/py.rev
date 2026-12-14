@@ -47,7 +47,7 @@ jobs:
                      max(timestamp) AS t
               FROM events
               WHERE event = 'leaderboard_submit'
-                AND timestamp >= toDateTime('2026-12-13 08:30:00')
+                AND timestamp >= toDateTime('2026-12-14 09:30:00')
               GROUP BY properties.guest, properties.nick, properties.correct,
                        properties.streak, properties.stars, properties.levels
               ORDER BY t DESC
@@ -78,7 +78,7 @@ jobs:
                      properties.guest, distinct_id, max(timestamp) AS t
               FROM events
               WHERE event = 'dungeon_leaderboard_submit'
-                AND timestamp >= toDateTime('2026-12-13 08:30:00')
+                AND timestamp >= toDateTime('2026-12-14 09:30:00')
               GROUP BY properties.nick, properties.floor, properties.time_sec,
                        properties.guest, distinct_id
               ORDER BY max(timestamp) DESC
