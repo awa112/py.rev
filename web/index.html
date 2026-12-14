@@ -2509,31 +2509,53 @@ function dgBoardSubmit(floor, timeSec) {
   });
 }
 
-function dgAvatarHidden() { return !!get('dg_hide_av', false); }
-function toggleDgAvatar() {
-  set('dg_hide_av', !dgAvatarHidden());
+let dgBlockPending = -1;
+
+function dgBlockList() {
+  const a = get('dg_block', []);
+  return Array.isArray(a) ? a : [];
+}
+function dgBlockKey(e) { return e.g || e.n || '游客'; }
+function dgAskBlock(i) { dgBlockPending = i; renderSub(); }
+function dgCancelBlock() { dgBlockPending = -1; renderSub(); }
+function dgDoBlock(i) {
+  const list = dgBoardList();
+  const e = list[i];
+  if (!e) { dgBlockPending = -1; renderSub(); return; }
+  const key = dgBlockKey(e);
+  const l = dgBlockList();
+  if (!l.includes(key)) l.push(key);
+  set('dg_block', l);
+  dgBlockPending = -1;
   renderSub();
+  toast('已屏蔽「' + (e.n || '同学') + '」，下方小框可恢复');
+}
+function dgRestoreBlocked() {
+  const n = dgBlockList().length;
+  set('dg_block', []);
+  dgBlockPending = -1;
+  renderSub();
+  toast('已恢复显示 ' + n + ' 人');
 }
 
 function viewDungeonBoard() {
   const list = dgBoardList();
   const cached = get('dg_remote', null);
   const upd = (cached && cached.updated) || (DATA.leaderboard && DATA.leaderboard.updated) || '未同步';
-  const avHidden = dgAvatarHidden();
+  const blocked = dgBlockList();
   let h = backRow() + '<div class="between" style="margin-bottom:6px"><h1 class="page" style="margin:0">副本排行榜</h1>' +
     '<button class="chip" onclick="fetchDungeonBoard(true)">' + (dgBoardFetching ? '刷新中…' : '🔄 刷新榜单') + '</button></div>';
-  h += '<div class="btnrow" style="margin:0 0 8px"><button class="chip" onclick="toggleDgAvatar()">' +
-    (avHidden ? '👁 显示头像' : '🙈 隐藏头像') + '</button>' +
-    (avHidden ? '<span class="hint" style="margin:0">已隐藏所有头像，只显示名字和层数</span>' : '') + '</div>';
   h += '<div class="hint" style="margin:0 0 10px">仅统计「全部专题」随机模式成绩 · ' + esc(dgBoardStatus || ('榜单时间：' + upd)) + '（全校每天 10:00 / 14:00 / 18:00 / 22:00 各汇总一次，本机成绩实时上榜）</div>';
   if (!list.length) {
     h += '<div class="card"><div class="hint">暂无上榜记录，去打一局「全部专题」无限副本即可上榜！</div>' +
       '<div class="btnrow"><button class="btn" onclick="dg=null;openSub(\'dungeon\')">去挑战</button></div></div>';
     return h;
   }
+  const hiddenIdx = [];
   h += '<div class="card">';
   list.forEach((e, idx) => {
-    const imgSrc = (avHidden || !e.p) ? DEF_PET_SVG : e.p;
+    if (blocked.includes(dgBlockKey(e))) { hiddenIdx.push(idx); return; }
+    const imgSrc = e.p ? e.p : DEF_PET_SVG;
     h += '<div class="setrow">' +
       '<div class="row" style="gap:10px;min-width:0">' +
       '<b style="width:22px;color:' + (idx < 3 ? 'var(--accent)' : 'var(--muted)') + '">#' + (idx + 1) + '</b>' +
@@ -2541,8 +2563,19 @@ function viewDungeonBoard() {
       '<span style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(e.n || '同学') + '</span></div>' +
       '<div style="text-align:right;flex-shrink:0"><b style="color:var(--accent)">第 ' + e.f + ' 层</b>' +
       '<div class="hint">' + Number(e.t || 0).toFixed(1) + 's</div></div></div>';
+    h += '<div style="margin:-2px 0 10px 32px">' +
+      (dgBlockPending === idx
+        ? '<button class="chip" onclick="dgDoBlock(' + idx + ')">确认屏蔽</button> ' +
+          '<button class="chip" onclick="dgCancelBlock()">取消</button>'
+        : '<button class="chip" onclick="dgAskBlock(' + idx + ')">屏蔽</button>') +
+      '</div>';
   });
   h += '</div>';
+  if (hiddenIdx.length) {
+    h += '<div class="card" style="padding:12px 14px">' +
+      '<button class="chip" onclick="dgRestoreBlocked()">已隐藏 ' + hiddenIdx.length + ' 人 · 点一下恢复</button>' +
+      '</div>';
+  }
   return h;
 }
 
