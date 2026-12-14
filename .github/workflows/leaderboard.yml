@@ -20,7 +20,7 @@ jobs:
           POSTHOG_PROJECT: "802498"
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
+          import base64, json, os, urllib.request
           from datetime import datetime, timezone, timedelta
 
           KEY = os.environ.get("POSTHOG_KEY", "")
@@ -94,6 +94,21 @@ jobs:
               ORDER BY max(timestamp) DESC
               LIMIT 2000
           """)
+          # 玩家宠物头像（64×64 小图），按 guest 取最近一条有效的
+          img_rows = q("""
+              SELECT properties.guest, properties.pet_img, max(timestamp) AS t
+              FROM events
+              WHERE event = 'dungeon_leaderboard_submit' AND properties.pet_img != ''
+              GROUP BY properties.guest, properties.pet_img
+              ORDER BY max(timestamp) DESC
+              LIMIT 500
+          """)
+          img_of = {}
+          for g, img, _ in img_rows:
+              if not g or g in img_of or not img:
+                  continue
+              if len(img) <= 24000:
+                  img_of[g] = img
           pet_of = {}
           for did, pet, _ in pet_rows:
               if did not in pet_of and pet:
@@ -110,8 +125,22 @@ jobs:
               tt = float(tsec or 9999)
               cur = best.get(key)
               if cur is None or f > cur["f"] or (f == cur["f"] and tt < cur["t"]):
+                  img = img_of.get(guest or "")
                   best[key] = {"n": name, "f": f, "t": round(tt, 1), "g": guest or ""}
+                  if img:
+                      best[key]["p"] = img
           dungeon_entries = sorted(best.values(), key=lambda e: (-e["f"], e["t"]))[:100]
+          def _img_ok(s):
+              if not s or "," not in s:
+                  return False
+              try:
+                  raw = base64.b64decode(s.split(",", 1)[1], validate=True)
+                  return 32 < len(raw) <= 20000
+              except Exception:
+                  return False
+          for i, e in enumerate(dungeon_entries):
+              if i >= 40 or not _img_ok(e.get("p", "")):
+                  e.pop("p", None)
 
           payload = {
               "updated": datetime.now(CST).strftime("%Y-%m-%d %H:%M"),
