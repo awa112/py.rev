@@ -1,21 +1,40 @@
 {
   "schema": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-26",
   "latest": {
-    "versionCode": 155,
-    "versionName": "1.55",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.55.apk",
-    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.55.apk",
-    "size": 11448153,
-    "sha256": "e4cb08b985b1f8014ffc5b185682f690d8887e0cd41dffd005faacd2d65ff01f",
+    "versionCode": 171,
+    "versionName": "1.71",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.71.apk",
+    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.71.apk",
+    "size": 11702216,
+    "sha256": "0947fdd6c931da127ec255e6ea0816c8b3d040b90b14dc2cc1bb036ebbe91d50",
     "force": false,
     "notes": [
-      "副本排行榜每一行下面新增「屏蔽」按钮：点一下再点确认就隐藏该玩家",
-      "被屏蔽的玩家会收进底部一个小框显示「已隐藏 N 人」，点一下全部恢复",
-      "屏蔽名单存在本机，换设备不跟随；文案与 1.54 相同（每天 10/14/18/22 点汇总）"
+      "54关主题怪物与首领动画，知识点融入怪物设计",
+      "语法图鉴：代码可点、复合语法整体解释、自动收藏",
+      "宠物工坊并入主线关卡，手绘或导入专属宠物",
+      "学习路线折叠、每关四段通俗讲解、进阶教程专属练习",
+      "本机账号与副本榜上传、通关成绩分享链接",
+      "修复解锁下一关、宠物保存与教程完成进度"
     ]
   },
   "notices": [
+    {
+      "id": "n20261226-171",
+      "date": "2026-12-26",
+      "level": "info",
+      "title": "Py.Rev 1.71 已更新",
+      "body": "学习主线、语法图鉴、宠物工坊与分享全面升级；官网网页版与安卓安装包已同步。",
+      "until": "2027-06-30"
+    },
+    {
+      "id": "n20261224",
+      "date": "2026-12-24",
+      "level": "info",
+      "title": "Py.Rev 1.60 已更新",
+      "body": "主线 9 章 54 关 + 每日教程；已通关关卡可重刷原题或刷新新题。游客可体验副本，登录后可冲榜。",
+      "until": "2027-06-30"
+    },
     {
       "id": "n20261213b",
       "date": "2026-12-13",

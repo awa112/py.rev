@@ -1,24 +1,40 @@
 {
   "schema": 1,
-  "updated": "2026-12-13",
+  "updated": "2026-12-26",
   "latest": {
-    "versionCode": 150,
-    "versionName": "1.50",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.50.apk",
-    "urlAlt": "https://github.com/awa112/py.rev/releases/download/v1.50/Py.Rev.apk",
-    "size": 11423577,
-    "sha256": "34f6f3ae4bd48b2b83ffc53e27a44c1a6e39d53a10c1d2b17f15ee104e759839",
+    "versionCode": 171,
+    "versionName": "1.71",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.71.apk",
+    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.71.apk",
+    "size": 11702216,
+    "sha256": "0947fdd6c931da127ec255e6ea0816c8b3d040b90b14dc2cc1bb036ebbe91d50",
     "force": false,
     "notes": [
-      "无限副本：答题爬塔，每 3 层开秘境宝箱、每 5 层打 BOSS",
-      "宠物系统：画板自己画（6 色 / 三档笔 / 撤销清空），也能相册导入",
-      "语法装备：白绿蓝紫金五阶，武器护甲饰品三槽",
-      "副本排行：分数 / 最高层 / 最快用时",
-      "修复：宠物工坊「导入图片」点了没反应",
-      "官网与下载页改版：宠物系统并进下载页，地址简化为 /download/ 与 /pets/"
+      "54关主题怪物与首领动画，知识点融入怪物设计",
+      "语法图鉴：代码可点、复合语法整体解释、自动收藏",
+      "宠物工坊并入主线关卡，手绘或导入专属宠物",
+      "学习路线折叠、每关四段通俗讲解、进阶教程专属练习",
+      "本机账号与副本榜上传、通关成绩分享链接",
+      "修复解锁下一关、宠物保存与教程完成进度"
     ]
   },
   "notices": [
+    {
+      "id": "n20261226-171",
+      "date": "2026-12-26",
+      "level": "info",
+      "title": "Py.Rev 1.71 已更新",
+      "body": "学习主线、语法图鉴、宠物工坊与分享全面升级；官网网页版与安卓安装包已同步。",
+      "until": "2027-06-30"
+    },
+    {
+      "id": "n20261224",
+      "date": "2026-12-24",
+      "level": "info",
+      "title": "Py.Rev 1.60 已更新",
+      "body": "主线 9 章 54 关 + 每日教程；已通关关卡可重刷原题或刷新新题。游客可体验副本，登录后可冲榜。",
+      "until": "2027-06-30"
+    },
     {
       "id": "n20261213b",
       "date": "2026-12-13",
@@ -31,8 +47,8 @@
       "id": "n20261213",
       "date": "2026-12-13",
       "level": "info",
-      "title": "1.49：无限副本 + 自制宠物",
-      "body": "做题能打怪了：宠物自己画，装备打怪掉，宝箱三选一。",
+      "title": "1.54：副本榜能看头像了",
+      "body": "排行榜现在带宠物头像，也能一键隐藏；每天 10/14/18/22 点各汇总一次。",
       "until": "2027-06-30"
     }
   ]
