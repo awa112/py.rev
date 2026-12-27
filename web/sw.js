@@ -1,6 +1,6 @@
 ﻿/* Py.Rev 离线缓存：首次打开后，断网也能刷题。
    只在 https 或 localhost 下生效，file:// 打开时浏览器会跳过注册。 */
-const CACHE = "pyrev-v6-171";
+const CACHE = "pyrev-v6-172";
 const ASSETS = [
   "./index.html",
   "./content.json",

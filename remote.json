@@ -1,54 +1,27 @@
 {
   "schema": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "latest": {
-    "versionCode": 171,
-    "versionName": "1.71",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.71.apk",
-    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.71.apk",
+    "versionCode": 172,
+    "versionName": "1.72",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.72.apk",
+    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.72.apk",
     "size": 11702216,
-    "sha256": "0947fdd6c931da127ec255e6ea0816c8b3d040b90b14dc2cc1bb036ebbe91d50",
+    "sha256": "6e7c3fee8fb35e14475a345d4aca989e596347fac4c00bf20739f9368ecbb9db",
     "force": false,
     "notes": [
-      "54关主题怪物与首领动画，知识点融入怪物设计",
-      "语法图鉴：代码可点、复合语法整体解释、自动收藏",
-      "宠物工坊并入主线关卡，手绘或导入专属宠物",
-      "学习路线折叠、每关四段通俗讲解、进阶教程专属练习",
-      "本机账号与副本榜上传、通关成绩分享链接",
-      "修复解锁下一关、宠物保存与教程完成进度"
+      "首页直接显示更新公告和版本卡，旧版打开即可看到更新提示",
+      "修复公告入口漏调用问题，保留「我的→版本与更新」的检查与下载",
+      "其余主线、宠物、语法图鉴与分享功能保持不变"
     ]
   },
   "notices": [
     {
-      "id": "n20261226-171",
-      "date": "2026-12-26",
+      "id": "n20261227-172",
+      "date": "2026-12-27",
       "level": "info",
-      "title": "Py.Rev 1.71 已更新",
-      "body": "学习主线、语法图鉴、宠物工坊与分享全面升级；官网网页版与安卓安装包已同步。",
-      "until": "2027-06-30"
-    },
-    {
-      "id": "n20261224",
-      "date": "2026-12-24",
-      "level": "info",
-      "title": "Py.Rev 1.60 已更新",
-      "body": "主线 9 章 54 关 + 每日教程；已通关关卡可重刷原题或刷新新题。游客可体验副本，登录后可冲榜。",
-      "until": "2027-06-30"
-    },
-    {
-      "id": "n20261213b",
-      "date": "2026-12-13",
-      "level": "info",
-      "title": "1.50：宠物系统已在下载页",
-      "body": "下载页新增宠物系统演示与图鉴入口；App 内副本功能不变。",
-      "until": "2027-06-30"
-    },
-    {
-      "id": "n20261213",
-      "date": "2026-12-13",
-      "level": "info",
-      "title": "1.54：副本榜能看头像了",
-      "body": "排行榜现在带宠物头像，也能一键隐藏；每天 10/14/18/22 点各汇总一次。",
+      "title": "Py.Rev 1.72 已更新",
+      "body": "首页现在会直接显示更新公告和「新版本」卡片；旧的 1.70/1.71 打开后可在「我的→版本与更新」下载安装 1.72。",
       "until": "2027-06-30"
     }
   ]
