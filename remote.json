@@ -2,27 +2,27 @@
   "schema": 1,
   "updated": "2026-12-28",
   "latest": {
-    "versionCode": 173,
-    "versionName": "1.73",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.73.apk",
-    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.73.apk",
-    "size": 11755464,
-    "sha256": "7c88e9871d9ba09ae9ccf09f359aded3b2c456e76725fe85f8b4ef40b8085d66",
+    "versionCode": 174,
+    "versionName": "1.74",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.74.apk",
+    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.74.apk",
+    "size": 11821000,
+    "sha256": "e59f6c0b9c141c05de165e7dee8e72b9c31f6b8c1cca4f17bce93ae8085d7f4c",
     "force": false,
     "notes": [
-      "教程 57 节新增 392 条逐块代码讲解，每个代码示例按执行顺序拆开说明",
-      "主线答错立刻公布正确答案和解析，怪物不扣血、不原题重试",
-      "至少答对一题即可过关，全错不解锁；只有血量归零才播放击败动画",
-      "新增老手/大佬章节的详细代码讲解，新手教程也同步补全"
+      "19章57节教程全面加厚：每节增加概念、过程、考点与易错深讲，正文平均约730字",
+      "57节代码示例保留392条逐块注释，和新增深讲一起展示",
+      "主线54关增加逐行例子与考试易错讲解，平均约530字",
+      "主线答题规则保持：答错公布答案、怪物不扣血、不再重试；至少答对1题过关，全错不过关"
     ]
   },
   "notices": [
     {
-      "id": "n20261228-173",
+      "id": "n20261228-174",
       "date": "2026-12-28",
       "level": "info",
-      "title": "Py.Rev 1.73 已更新",
-      "body": "教程新增 57 节逐块代码讲解，共 392 条注释；主线答错立即公布正确答案和解析，怪物不扣血、不再重试，至少答对一题过关，全错不过关。",
+      "title": "Py.Rev 1.74 教程加厚了",
+      "body": "19章57节教程每节新增通俗深讲，57节代码示例保留392条逐块讲解；主线54关也补了逐行例子和易错提醒，学习时不用再猜每一步为什么。",
       "until": "2027-06-30"
     }
   ]
