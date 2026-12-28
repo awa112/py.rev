@@ -5,9 +5,9 @@
     "versionCode": 174,
     "versionName": "1.74",
     "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.74.apk",
-    "urlAlt": "https://cdn.jsdelivr.net/gh/awa112/py.rev@main/download/Py.Rev-1.74.apk",
+    "urlAlt": "https://raw.githubusercontent.com/awa112/py.rev/main/download/Py.Rev-1.74.apk",
     "size": 11821000,
-    "sha256": "e59f6c0b9c141c05de165e7dee8e72b9c31f6b8c1cca4f17bce93ae8085d7f4c",
+    "sha256": "90ea64273045991f7089c186276e8a9de356c4716d7f42008f5ae975c1c53998",
     "force": false,
     "notes": [
       "19章57节教程全面加厚：每节增加概念、过程、考点与易错深讲，正文平均约730字",
