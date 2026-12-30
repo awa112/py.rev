@@ -1,28 +1,28 @@
 {
   "schema": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "latest": {
-    "versionCode": 174,
-    "versionName": "1.74",
-    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.74.apk",
-    "urlAlt": "https://raw.githubusercontent.com/awa112/py.rev/main/download/Py.Rev-1.74.apk",
+    "versionCode": 175,
+    "versionName": "1.75",
+    "url": "https://awa112.github.io/py.rev/download/Py.Rev-1.75.apk",
+    "urlAlt": "https://raw.githubusercontent.com/awa112/py.rev/main/download/Py.Rev-1.75.apk",
     "size": 11821000,
-    "sha256": "90ea64273045991f7089c186276e8a9de356c4716d7f42008f5ae975c1c53998",
+    "sha256": "99a6c0d936fea4008ab3b4dffc4890017e4b8adaaa202e7ee3af5bb89bc3ec92",
     "force": false,
     "notes": [
-      "19章57节教程全面加厚：每节增加概念、过程、考点与易错深讲，正文平均约730字",
-      "57节代码示例保留392条逐块注释，和新增深讲一起展示",
-      "主线54关增加逐行例子与考试易错讲解，平均约530字",
-      "主线答题规则保持：答错公布答案、怪物不扣血、不再重试；至少答对1题过关，全错不过关"
+      "修复设置里部分按钮点击无响应：大佬模式、外观、计划等子页面现在能正常打开",
+      "默认学习方案改回标准冲刺 7 天，已有学习记录保留",
+      "题库入口恢复到「我的」页之外，并放回底部导航：今天 / 教程 / 编码 / 题库 / 我的",
+      "保留 1.74 的教程加厚、逐块代码讲解与新的主线答题规则"
     ]
   },
   "notices": [
     {
-      "id": "n20261228-174",
-      "date": "2026-12-28",
+      "id": "n20261230-175",
+      "date": "2026-12-30",
       "level": "info",
-      "title": "Py.Rev 1.74 教程加厚了",
-      "body": "19章57节教程每节新增通俗深讲，57节代码示例保留392条逐块讲解；主线54关也补了逐行例子和易错提醒，学习时不用再猜每一步为什么。",
+      "title": "Py.Rev 1.75 导航与设置修复",
+      "body": "题库入口回到了编码右侧；默认方案改回标准冲刺 7 天；大佬模式、外观等设置按钮已修复。已学内容、错题和答题记录都会保留。",
       "until": "2027-06-30"
     }
   ]
